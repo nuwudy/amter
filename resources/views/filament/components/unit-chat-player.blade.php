@@ -1382,7 +1382,7 @@
                                 title="Tap to hear story text"
                                 x-text="step.storyText"
                             ></p>
-                            <span class="text-[11px] font-semibold text-amber-800/70 -mt-2" x-text="step.audioUrl ? '🔊 Tap the text to hear ElevenLabs narration' : '🔊 Tap the text to hear pronunciation'"></span>
+                            <span class="text-[11px] font-semibold text-amber-800/70 -mt-2">🔊 Tap the text to listen</span>
 
                             <div
                                 x-show="step.meaningMalayalam && isMalayalamShown(step)"
