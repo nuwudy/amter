@@ -575,6 +575,29 @@ class UnitResource extends Resource
                                             ->rows(3)
                                             ->placeholder('e.g. എന്റെ കുട്ടിക്കാലം എനിക്ക് വളരെ വ്യക്തമായി ഓർമ്മയുണ്ട്...'),
 
+                                        \Filament\Forms\Components\FileUpload::make('audio_path')
+                                            ->label('ElevenLabs / Narration Audio (MP3, Optional)')
+                                            ->disk('public')
+                                            ->directory('lesson-audio')
+                                            ->acceptedFileTypes(['audio/mpeg', 'audio/wav', 'audio/mp3'])
+                                            ->helperText('Upload an ElevenLabs MP3 for natural human-like narration (optional; uses AI voice if empty).')
+                                            ->columnSpanFull(),
+
+                                        \Filament\Forms\Components\Select::make('media_item_selection')
+                                            ->label('OR Select Narration Audio from Media Library')
+                                            ->options(fn () => \App\Models\MediaItem::where('type', 'audio')->latest()->pluck('title', 'id'))
+                                            ->searchable()
+                                            ->reactive()
+                                            ->afterStateUpdated(fn ($state, callable $set) =>
+                                                (($item = \App\Models\MediaItem::find($state))
+                                                    ? $set('custom_audio_url', $item->path)
+                                                    : null)
+                                            ),
+
+                                        \Filament\Forms\Components\TextInput::make('custom_audio_url')
+                                            ->label('OR Paste Audio Link (or relative path)')
+                                            ->placeholder('e.g. media-library/story-ch1.mp3'),
+
                                         \Filament\Forms\Components\TextInput::make('practice_prompt')
                                             ->label('Speak Practice Sentence (Optional)')
                                             ->helperText('Leave blank to practice the full story text above, or enter 1 focus sentence.')

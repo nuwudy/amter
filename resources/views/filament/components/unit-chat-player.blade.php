@@ -247,6 +247,7 @@
                         'storyText' => $storyText,
                         'sentences' => array_values($sentences),
                         'phrases' => [$storyText],
+                        'audioUrl' => trim((string) ($data['audio_url'] ?? '')) ?: null,
                         'meaningMalayalam' => trim((string) ($data['meaning_malayalam'] ?? '')) ?: null,
                         'attachedImageUrl' => $attachedImage,
                         'turnKey' => $tKey,
@@ -1374,10 +1375,14 @@
                             </template>
 
                             <p
+                                @click="toggleListenPlay(step)"
                                 style="font-family: Georgia, Cambria, 'Times New Roman', serif; color: #1e293b; font-size: 1.15rem; line-height: 1.7;"
-                                class="m-0 font-medium select-text"
+                                class="m-0 font-medium select-text cursor-pointer rounded-2xl p-2.5 -mx-2.5 transition-colors hover:bg-amber-100/70 active:bg-amber-200/60"
+                                :class="playingStepKey === step.keyId ? 'bg-amber-100/80 ring-2 ring-amber-300/80' : ''"
+                                title="Tap to hear story text"
                                 x-text="step.storyText"
                             ></p>
+                            <span class="text-[11px] font-semibold text-amber-800/70 -mt-2" x-text="step.audioUrl ? '🔊 Tap the text to hear ElevenLabs narration' : '🔊 Tap the text to hear pronunciation'"></span>
 
                             <div
                                 x-show="step.meaningMalayalam && isMalayalamShown(step)"
@@ -2323,7 +2328,11 @@ function amterStepPlayer(config) {
             };
             this.saveProgress();
 
-            await this.playTts(phrase, rate, step.keyId);
+            if (step.audioUrl) {
+                await this.playAudioUrl(step.audioUrl, rate, step.keyId, phrase);
+            } else {
+                await this.playTts(phrase, rate, step.keyId);
+            }
         },
 
         toggleSlowAndPlay(step) {

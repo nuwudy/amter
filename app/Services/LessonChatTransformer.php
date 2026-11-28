@@ -377,6 +377,7 @@ class LessonChatTransformer
                             'chapter_label' => trim((string) ($data['chapter_label'] ?? '')) ?: null,
                             'story_text' => $storyText,
                             'meaning_malayalam' => $mlMeaning,
+                            'audio_url' => $data['resolved_audio_url'] ?? null,
                             'tts_url' => $this->buildTtsUrl($ttsStreamEndpoint, $storyText),
                         ], trim((string) ($data['chapter_label'] ?? '')) ?: 'Storybook Page');
 
@@ -559,6 +560,13 @@ class LessonChatTransformer
             $data['resolved_video_url'] = $this->resolveAssetUrl($rawVideo);
         } elseif ($type === 'audio' && empty($data['resolved_audio_url'])) {
             $rawAudio = $data['custom_url'] ?? $data['url'] ?? null;
+            $data['resolved_audio_url'] = $this->resolveAssetUrl($rawAudio);
+        } elseif ($type === 'story_page' && empty($data['resolved_audio_url'])) {
+            $rawAudio = $data['audio_path'] ?? $data['custom_audio_url'] ?? null;
+            if (!$rawAudio && !empty($data['media_item_selection'])) {
+                $media = MediaItem::find($data['media_item_selection']);
+                $rawAudio = $media?->path;
+            }
             $data['resolved_audio_url'] = $this->resolveAssetUrl($rawAudio);
         }
 
