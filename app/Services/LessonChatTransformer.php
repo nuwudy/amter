@@ -375,6 +375,21 @@ class LessonChatTransformer
                             'audio_url' => $audioUrl,
                             'transcript' => $data['transcript'] ?? null,
                         ], $title ?: 'Audio Clip');
+
+                        $practiceText = trim((string) ($data['transcript'] ?? ''));
+                        if ($practiceText === '' && $title !== null && !in_array(strtolower($title), ['audio clip', 'lesson audio'], true)) {
+                            $practiceText = $title;
+                        }
+                        if ($practiceText !== '') {
+                            $pushTurn('student', 'voice_match', [
+                                'phrases' => [$practiceText],
+                                'instructions' => 'Now practice speaking what you heard in the audio.',
+                                'button_label' => 'Tap to Speak',
+                                'hide_english' => false,
+                                'skip_listen' => true,
+                                'tts_url' => $this->buildTtsUrl($ttsStreamEndpoint, $practiceText),
+                            ], 'Speak Practice');
+                        }
                     }
                     continue;
                 }

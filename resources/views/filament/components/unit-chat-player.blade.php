@@ -183,21 +183,23 @@
                     $srcBlockIdx = $data['source_block_index'] ?? null;
                     $srcBlockType = $data['source_block_type'] ?? null;
 
-                    // Card A — Listen
-                    $steps[] = [
-                        'keyId' => "turn_{$tKey}_listen",
-                        'type' => 'listen',
-                        'phrases' => $phrases,
-                        'instructions' => $instructions,
-                        'meaningMalayalam' => $mlMeaning,
-                        'hideEnglishByDefault' => $hideEn,
-                        'attachedImageUrl' => $attachedImage,
-                        'turnKey' => $tKey,
-                        'unitId' => $srcUnitId,
-                        'blockIndex' => $srcBlockIdx,
-                        'blockType' => $srcBlockType,
-                        'nextHint' => 'Swipe up to practice speaking',
-                    ];
+                    // Card A — Listen (skip if preceded by a native Audio Player clip)
+                    if (empty($data['skip_listen'])) {
+                        $steps[] = [
+                            'keyId' => "turn_{$tKey}_listen",
+                            'type' => 'listen',
+                            'phrases' => $phrases,
+                            'instructions' => $instructions,
+                            'meaningMalayalam' => $mlMeaning,
+                            'hideEnglishByDefault' => $hideEn,
+                            'attachedImageUrl' => $attachedImage,
+                            'turnKey' => $tKey,
+                            'unitId' => $srcUnitId,
+                            'blockIndex' => $srcBlockIdx,
+                            'blockType' => $srcBlockType,
+                            'nextHint' => 'Swipe up to practice speaking',
+                        ];
+                    }
                     // Card B — Speak Practice
                     $steps[] = [
                         'keyId' => "turn_{$tKey}_speak",
