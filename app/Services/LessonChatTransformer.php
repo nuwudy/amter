@@ -372,14 +372,18 @@ class LessonChatTransformer
                     $storyText = trim((string) ($data['story_text'] ?? ''));
                     if ($storyText !== '') {
                         $mlMeaning = trim((string) ($data['meaning_malayalam'] ?? '')) ?: null;
-                        $pushTurn('tutor', 'story_page', [
+                        $storyPayload = [
                             'book_title' => trim((string) ($data['book_title'] ?? '')) ?: 'Storybook',
                             'chapter_label' => trim((string) ($data['chapter_label'] ?? '')) ?: null,
                             'story_text' => $storyText,
                             'meaning_malayalam' => $mlMeaning,
                             'audio_url' => $data['resolved_audio_url'] ?? null,
                             'tts_url' => $this->buildTtsUrl($ttsStreamEndpoint, $storyText),
-                        ], trim((string) ($data['chapter_label'] ?? '')) ?: 'Storybook Page');
+                        ];
+                        if (!empty($data['resolved_image_url'])) {
+                            $storyPayload['attached_image_url'] = $data['resolved_image_url'];
+                        }
+                        $pushTurn('tutor', 'story_page', $storyPayload, trim((string) ($data['chapter_label'] ?? '')) ?: 'Storybook Page');
 
                         $enableSpeak = $data['enable_speak_practice'] ?? true;
                         if ($enableSpeak) {
@@ -561,13 +565,23 @@ class LessonChatTransformer
         } elseif ($type === 'audio' && empty($data['resolved_audio_url'])) {
             $rawAudio = $data['custom_url'] ?? $data['url'] ?? null;
             $data['resolved_audio_url'] = $this->resolveAssetUrl($rawAudio);
-        } elseif ($type === 'story_page' && empty($data['resolved_audio_url'])) {
-            $rawAudio = $data['audio_path'] ?? $data['custom_audio_url'] ?? null;
-            if (!$rawAudio && !empty($data['media_item_selection'])) {
-                $media = MediaItem::find($data['media_item_selection']);
-                $rawAudio = $media?->path;
+        } elseif ($type === 'story_page') {
+            if (empty($data['resolved_audio_url'])) {
+                $rawAudio = $data['audio_path'] ?? $data['custom_audio_url'] ?? null;
+                if (!$rawAudio && !empty($data['media_item_selection'])) {
+                    $media = MediaItem::find($data['media_item_selection']);
+                    $rawAudio = $media?->path;
+                }
+                $data['resolved_audio_url'] = $this->resolveAssetUrl($rawAudio);
             }
-            $data['resolved_audio_url'] = $this->resolveAssetUrl($rawAudio);
+            if (empty($data['resolved_image_url'])) {
+                $rawImg = $data['image_path'] ?? $data['custom_image_url'] ?? null;
+                if (!$rawImg && !empty($data['image_media_item_id'])) {
+                    $media = MediaItem::find($data['image_media_item_id']);
+                    $rawImg = $media?->path;
+                }
+                $data['resolved_image_url'] = $this->resolveAssetUrl($rawImg);
+            }
         }
 
         return $data;

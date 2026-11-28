@@ -570,6 +570,29 @@ class UnitResource extends Resource
                                             ->rows(4)
                                             ->placeholder('e.g. I remember my childhood very clearly. The river flowed quietly past the old stone house.'),
 
+                                        \Filament\Forms\Components\FileUpload::make('image_path')
+                                            ->label('Storybook Illustration (Optional)')
+                                            ->image()
+                                            ->disk('public')
+                                            ->directory('lesson-images')
+                                            ->helperText('Upload a storybook illustration to display inside this page.')
+                                            ->columnSpanFull(),
+
+                                        \Filament\Forms\Components\Select::make('image_media_item_id')
+                                            ->label('OR Select Illustration from Media Library')
+                                            ->options(fn () => \App\Models\MediaItem::where('type', 'image')->latest()->pluck('title', 'id'))
+                                            ->searchable()
+                                            ->reactive()
+                                            ->afterStateUpdated(fn ($state, callable $set) =>
+                                                (($item = \App\Models\MediaItem::find($state))
+                                                    ? $set('custom_image_url', $item->path)
+                                                    : null)
+                                            ),
+
+                                        \Filament\Forms\Components\TextInput::make('custom_image_url')
+                                            ->label('OR Paste Image Link / Path')
+                                            ->placeholder('e.g. media-library/scene-1.webp'),
+
                                         \Filament\Forms\Components\Textarea::make('meaning_malayalam')
                                             ->label('Malayalam Translation (Optional)')
                                             ->rows(3)
