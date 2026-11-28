@@ -1344,6 +1344,83 @@
                         </div>
                     </template>
 
+                    {{-- ==================== 5B. STORYBOOK PAGE STEP ==================== --}}
+                    <template x-if="step.type === 'story_page'">
+                        <div
+                            style="background: linear-gradient(180deg, #fffdf7 0%, #fef9e7 100%); border: 1.5px solid #fde68a;"
+                            class="w-full rounded-3xl shadow-md p-5 sm:p-6 flex flex-col gap-4 text-left"
+                        >
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <span
+                                    style="background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold tracking-wide uppercase"
+                                >
+                                    <span>📖</span>
+                                    <span x-text="step.bookTitle || 'Storybook'"></span>
+                                </span>
+                                <span
+                                    x-show="step.chapterLabel"
+                                    class="text-xs font-bold text-amber-800/80"
+                                    x-text="step.chapterLabel"
+                                ></span>
+                            </div>
+
+                            <template x-if="step.attachedImageUrl">
+                                <img
+                                    :src="step.attachedImageUrl"
+                                    alt=""
+                                    class="max-h-[175px] w-full rounded-2xl object-cover border border-amber-200/80 shadow-sm"
+                                />
+                            </template>
+
+                            <p
+                                style="font-family: Georgia, Cambria, 'Times New Roman', serif; color: #1e293b; font-size: 1.15rem; line-height: 1.7;"
+                                class="m-0 font-medium select-text"
+                                x-text="step.storyText"
+                            ></p>
+
+                            <div
+                                x-show="step.meaningMalayalam && isMalayalamShown(step)"
+                                x-transition
+                                class="px-4 py-2.5 rounded-2xl bg-emerald-600/10 border border-emerald-600/20 text-emerald-800 text-sm font-semibold leading-relaxed"
+                                x-text="step.meaningMalayalam"
+                            ></div>
+
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <button
+                                    type="button"
+                                    @click="toggleListenPlay(step)"
+                                    style="background: #0891b2; color: #ffffff;"
+                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold border-0 cursor-pointer shadow-sm active:scale-95 transition-all"
+                                >
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                        <path x-show="playingStepKey !== step.keyId" d="M8 5.14v14l11-7-11-7z"/>
+                                        <rect x-show="playingStepKey === step.keyId" x="6" y="6" width="12" height="12" rx="2"/>
+                                    </svg>
+                                    <span x-text="playingStepKey === step.keyId ? 'Stop' : 'Read Aloud'"></span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    @click="toggleSlowAndPlay(step)"
+                                    class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer"
+                                    :class="slowSpeed ? 'bg-cyan-600/15 border-cyan-600/40 text-cyan-800' : 'bg-white/80 border-amber-200 text-slate-700 hover:bg-white'"
+                                >
+                                    <span x-text="slowSpeed ? '0.75x · On' : '0.75x Slow'"></span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    x-show="step.meaningMalayalam"
+                                    @click="toggleMalayalam(step)"
+                                    class="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer"
+                                    :class="isMalayalamShown(step) ? 'bg-emerald-600/15 border-emerald-600/40 text-emerald-800' : 'bg-white/80 border-amber-200 text-slate-700 hover:bg-white'"
+                                    x-text="isMalayalamShown(step) ? 'Hide മലയാളം' : 'മലയാളം'"
+                                ></button>
+                            </div>
+                        </div>
+                    </template>
+
                     {{-- ==================== 7. DICTATION STEP ==================== --}}
                     <template x-if="step.type === 'dictation'">
                         <div class="w-full rounded-3xl bg-white border border-slate-200 shadow-sm p-6 flex flex-col items-center gap-4 text-center">
