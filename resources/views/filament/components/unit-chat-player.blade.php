@@ -483,6 +483,14 @@
     .amter-vp-shell svg.w-8 { width: 2rem; height: 2rem; }
     .amter-vp-shell svg.w-9 { width: 2.25rem; height: 2.25rem; }
     .amter-vp-shell svg.w-16 { width: 4rem; height: 4rem; }
+
+    @keyframes amterSwipeCueBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+    }
+    .amter-swipe-bounce {
+        animation: amterSwipeCueBounce 1.5s ease-in-out infinite;
+    }
 </style>
 
 <div
@@ -1591,20 +1599,55 @@
         </div>
     @endif
 
-    {{-- Subtle Tappable Bottom Swipe-Up Cue (for Desktop & Accessibility) --}}
+    {{-- Floating Right-Side Reels Navigation Rail (↑ / ↓) --}}
+    <div
+        x-show="steps.length > 1"
+        class="fixed right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2 pointer-events-auto"
+    >
+        <button
+            type="button"
+            @click="currentIndex === 0 && prevGroupUrl ? goToPrevUnit() : goToStep(currentIndex - 1)"
+            :disabled="currentIndex === 0 && !prevGroupUrl"
+            title="Previous step / lesson (Swipe down)"
+            class="w-10 h-10 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-md flex items-center justify-center text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-300 active:scale-90 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+        >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+        </button>
+
+        <span
+            class="px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-extrabold tracking-tight shadow-sm"
+            x-text="`${Math.min(currentIndex + 1, totalSteps)}/${totalSteps}`"
+        ></span>
+
+        <button
+            type="button"
+            @click="goToStep(currentIndex + 1)"
+            :disabled="currentIndex >= steps.length - 1"
+            title="Next step (Swipe up)"
+            class="w-10 h-10 rounded-full bg-indigo-600/95 backdrop-blur-md border border-indigo-500 shadow-md shadow-indigo-600/25 flex items-center justify-center text-white hover:bg-indigo-700 active:scale-90 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+        >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+        </button>
+    </div>
+
+    {{-- Animated Instagram-Reels Style Bottom Swipe-Up Cue --}}
     <footer
         x-show="showBottomCue"
-        class="shrink-0 z-20 w-full flex items-center justify-center pb-2.5 pt-1 bg-slate-50/90 backdrop-blur-sm"
+        class="shrink-0 z-20 w-full flex items-center justify-center pb-3 pt-1.5 bg-slate-50/95 backdrop-blur-sm border-t border-slate-200/60"
     >
         <button
             type="button"
             @click="goToStep(currentIndex + 1)"
-            class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 active:scale-95 transition-all border-0 bg-transparent cursor-pointer"
+            class="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-[13px] font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/90 shadow-sm active:scale-95 transition-all cursor-pointer"
         >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 amter-swipe-bounce text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
             </svg>
-            <span x-text="currentStep?.nextHint || 'Swipe up for next'"></span>
+            <span x-text="currentStep?.nextHint ? `${currentStep.nextHint} · Tap or Scroll` : 'Swipe up or tap for next'"></span>
         </button>
     </footer>
 </div>
