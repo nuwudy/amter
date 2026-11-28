@@ -23,6 +23,11 @@ class EditUnit extends EditRecord
                 ->icon('heroicon-o-play')
                 ->color('success')
                 ->url(fn () => route('student.units.show', ['unit' => $this->record->id])),
+            \Filament\Actions\Action::make('add_next_unit')
+                ->label('Add New Unit')
+                ->icon('heroicon-o-plus')
+                ->color('primary')
+                ->url(fn () => UnitResource::getUrl('create') . '?session_id=' . $this->record->course_session_id),
             ViewAction::make(),
             DeleteAction::make(),
         ];

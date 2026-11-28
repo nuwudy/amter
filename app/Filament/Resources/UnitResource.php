@@ -557,11 +557,34 @@ class UnitResource extends Resource
                                     ->schema([
                                         \Filament\Forms\Components\TextInput::make('book_title')
                                             ->label('Book / Story Title')
-                                            ->default('By the Waters of Paradise')
+                                            ->default(function ($get) {
+                                                $sid = $get('../../course_session_id') ?: request()->query('session_id');
+                                                if ($sid) {
+                                                    $lastUnit = \App\Models\Unit::where('course_session_id', $sid)->latest('id')->first();
+                                                    foreach ((array) ($lastUnit?->content_blocks ?? []) as $blk) {
+                                                        if (($blk['type'] ?? '') === 'story_page' && !empty($blk['data']['book_title'])) {
+                                                            return $blk['data']['book_title'];
+                                                        }
+                                                    }
+                                                }
+                                                return 'By the Waters of Paradise';
+                                            })
                                             ->placeholder('e.g. By the Waters of Paradise'),
 
                                         \Filament\Forms\Components\TextInput::make('chapter_label')
                                             ->label('Chapter / Scene Label (Optional)')
+                                            ->default(function ($get) {
+                                                $sid = $get('../../course_session_id') ?: request()->query('session_id');
+                                                if ($sid) {
+                                                    $lastUnit = \App\Models\Unit::where('course_session_id', $sid)->latest('id')->first();
+                                                    foreach ((array) ($lastUnit?->content_blocks ?? []) as $blk) {
+                                                        if (($blk['type'] ?? '') === 'story_page' && !empty($blk['data']['chapter_label'])) {
+                                                            return $blk['data']['chapter_label'];
+                                                        }
+                                                    }
+                                                }
+                                                return null;
+                                            })
                                             ->placeholder('e.g. Chapter 1 · Scene 1'),
 
                                         \Filament\Forms\Components\Textarea::make('story_text')
