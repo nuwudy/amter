@@ -550,6 +550,41 @@ class UnitResource extends Resource
                                             ->rows(3),
                                     ]),
 
+                                // STORYBOOK PAGE BLOCK
+                                \Filament\Forms\Components\Builder\Block::make('story_page')
+                                    ->label('Storybook Page')
+                                    ->icon('heroicon-m-book-open')
+                                    ->schema([
+                                        \Filament\Forms\Components\TextInput::make('book_title')
+                                            ->label('Book / Story Title')
+                                            ->default('By the Waters of Paradise')
+                                            ->placeholder('e.g. By the Waters of Paradise'),
+
+                                        \Filament\Forms\Components\TextInput::make('chapter_label')
+                                            ->label('Chapter / Scene Label (Optional)')
+                                            ->placeholder('e.g. Chapter 1 · Scene 1'),
+
+                                        \Filament\Forms\Components\Textarea::make('story_text')
+                                            ->label('Modernized Story Text (English)')
+                                            ->required()
+                                            ->rows(4)
+                                            ->placeholder('e.g. I remember my childhood very clearly. The river flowed quietly past the old stone house.'),
+
+                                        \Filament\Forms\Components\Textarea::make('meaning_malayalam')
+                                            ->label('Malayalam Translation (Optional)')
+                                            ->rows(3)
+                                            ->placeholder('e.g. എന്റെ കുട്ടിക്കാലം എനിക്ക് വളരെ വ്യക്തമായി ഓർമ്മയുണ്ട്...'),
+
+                                        \Filament\Forms\Components\TextInput::make('practice_prompt')
+                                            ->label('Speak Practice Sentence (Optional)')
+                                            ->helperText('Leave blank to practice the full story text above, or enter 1 focus sentence.')
+                                            ->placeholder('e.g. I remember my childhood very clearly.'),
+
+                                        \Filament\Forms\Components\Toggle::make('enable_speak_practice')
+                                            ->label('Include Speak Practice after reading')
+                                            ->default(true),
+                                    ]),
+
                                 // 8. SEPARATOR BLOCK
                                 \Filament\Forms\Components\Builder\Block::make('separator')
                                     ->label('Space / Divider')

@@ -368,6 +368,35 @@ class LessonChatTransformer
                     continue;
                 }
 
+                if ($type === 'story_page') {
+                    $storyText = trim((string) ($data['story_text'] ?? ''));
+                    if ($storyText !== '') {
+                        $mlMeaning = trim((string) ($data['meaning_malayalam'] ?? '')) ?: null;
+                        $pushTurn('tutor', 'story_page', [
+                            'book_title' => trim((string) ($data['book_title'] ?? '')) ?: 'Storybook',
+                            'chapter_label' => trim((string) ($data['chapter_label'] ?? '')) ?: null,
+                            'story_text' => $storyText,
+                            'meaning_malayalam' => $mlMeaning,
+                            'tts_url' => $this->buildTtsUrl($ttsStreamEndpoint, $storyText),
+                        ], trim((string) ($data['chapter_label'] ?? '')) ?: 'Storybook Page');
+
+                        $enableSpeak = $data['enable_speak_practice'] ?? true;
+                        if ($enableSpeak) {
+                            $practice = trim((string) ($data['practice_prompt'] ?? '')) ?: $storyText;
+                            $pushTurn('student', 'voice_match', [
+                                'phrases' => [$practice],
+                                'instructions' => 'Now read the story line aloud.',
+                                'meaning_malayalam' => $mlMeaning,
+                                'button_label' => 'Tap to Read Aloud',
+                                'hide_english' => false,
+                                'skip_listen' => true,
+                                'tts_url' => $this->buildTtsUrl($ttsStreamEndpoint, $practice),
+                            ], 'Read Aloud');
+                        }
+                    }
+                    continue;
+                }
+
                 if ($type === 'audio') {
                     $audioUrl = $data['resolved_audio_url'] ?? null;
                     if (!empty($audioUrl)) {

@@ -235,6 +235,29 @@
                 }
                 break;
 
+            case 'story_page':
+                $storyText = trim((string) ($data['story_text'] ?? ''));
+                if ($storyText !== '') {
+                    $sentences = preg_split('/(?<=[.!?])\s+/', $storyText, -1, PREG_SPLIT_NO_EMPTY) ?: [$storyText];
+                    $steps[] = [
+                        'keyId' => "turn_{$tKey}_story",
+                        'type' => 'story_page',
+                        'bookTitle' => trim((string) ($data['book_title'] ?? '')) ?: 'Storybook',
+                        'chapterLabel' => trim((string) ($data['chapter_label'] ?? '')) ?: null,
+                        'storyText' => $storyText,
+                        'sentences' => array_values($sentences),
+                        'phrases' => [$storyText],
+                        'meaningMalayalam' => trim((string) ($data['meaning_malayalam'] ?? '')) ?: null,
+                        'attachedImageUrl' => $attachedImage,
+                        'turnKey' => $tKey,
+                        'unitId' => $data['source_unit_id'] ?? ($unit->id ?? null),
+                        'blockIndex' => $data['source_block_index'] ?? null,
+                        'blockType' => $data['source_block_type'] ?? null,
+                        'nextHint' => 'Swipe up to read aloud',
+                    ];
+                }
+                break;
+
             case 'text':
                 $html = trim((string) ($data['html'] ?? ''));
                 if ($html !== '') {
@@ -1793,7 +1816,7 @@ function amterStepPlayer(config) {
                 turnKey: step.turnKey || '',
                 text: step.type === 'rich_text'
                     ? (step.htmlContent || '')
-                    : ((step.phrases && step.phrases[0]) || step.transcript || step.correctSentence || ''),
+                    : (step.storyText || (step.phrases && step.phrases[0]) || step.transcript || step.correctSentence || ''),
                 instructions: step.instructions || '',
                 meaningMalayalam: step.meaningMalayalam || '',
                 hideEnglish: !!step.hideEnglishByDefault,
@@ -1838,6 +1861,10 @@ function amterStepPlayer(config) {
                     if (!isSame) return;
                     if (s.type === 'rich_text') {
                         s.htmlContent = this.quickEditForm.text;
+                    } else if (s.type === 'story_page') {
+                        s.storyText = trimmedText;
+                        s.phrases = trimmedText ? [trimmedText] : s.phrases;
+                        s.meaningMalayalam = trimmedMl;
                     } else if (s.type === 'video') {
                         s.transcript = trimmedText || null;
                         s.instructions = trimmedInstr;

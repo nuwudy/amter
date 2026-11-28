@@ -112,6 +112,13 @@ Route::post('/admin/units/{unit}/quick-edit-block', function (\Illuminate\Http\R
             }
             $data['instructions'] = $instructions !== null && trim((string) $instructions) !== '' ? trim((string) $instructions) : null;
             break;
+
+        case 'story_page':
+            if ($text !== null) {
+                $data['story_text'] = trim((string) $text);
+            }
+            $data['meaning_malayalam'] = $malayalam !== null && trim((string) $malayalam) !== '' ? trim((string) $malayalam) : null;
+            break;
     }
 
     $blocks[$targetIdx]['data'] = $data;
