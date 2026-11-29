@@ -37,7 +37,6 @@ class ResetModulesToUnnamed extends Command
                     'name' => 'Unnamed',
                     'course_id' => Course::query()->value('id') ?? 1,
                     'sort_order' => 9999,
-                    'is_active' => true,
                 ]
             );
 

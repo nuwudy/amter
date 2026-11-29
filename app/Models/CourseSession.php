@@ -24,7 +24,6 @@ class CourseSession extends Model
                         'name' => 'Unnamed',
                         'course_id' => Course::query()->value('id') ?? 1,
                         'sort_order' => 9999,
-                        'is_active' => true,
                     ]
                 );
                 $session->module_id = $unnamed->id;
@@ -42,7 +41,6 @@ class CourseSession extends Model
                         'name' => 'Unnamed',
                         'course_id' => Course::query()->value('id') ?? 1,
                         'sort_order' => 9999,
-                        'is_active' => true,
                     ]
                 );
                 $session->module_id = $unnamed->id;
