@@ -17,12 +17,36 @@ class CourseSession extends Model
             if (empty($session->slug)) {
                 $session->slug = \Illuminate\Support\Str::slug($session->title);
             }
+            if (empty($session->module_id)) {
+                $unnamed = Module::firstOrCreate(
+                    ['slug' => 'unnamed'],
+                    [
+                        'name' => 'Unnamed',
+                        'course_id' => Course::query()->value('id') ?? 1,
+                        'sort_order' => 9999,
+                        'is_active' => true,
+                    ]
+                );
+                $session->module_id = $unnamed->id;
+            }
             if (empty($session->sort_order) || (int) $session->sort_order <= 0) {
                 $session->sort_order = ((int) (static::max('sort_order') ?? 0)) + 1;
             }
         });
 
         static::saving(function ($session) {
+            if (empty($session->module_id)) {
+                $unnamed = Module::firstOrCreate(
+                    ['slug' => 'unnamed'],
+                    [
+                        'name' => 'Unnamed',
+                        'course_id' => Course::query()->value('id') ?? 1,
+                        'sort_order' => 9999,
+                        'is_active' => true,
+                    ]
+                );
+                $session->module_id = $unnamed->id;
+            }
             $titleSlug = \Illuminate\Support\Str::slug($session->title);
             if (($session->isDirty('thumbnail_path') || $session->isDirty('title')) && $session->thumbnail_path) {
                 $newThumbnail = \App\Services\AutopilotImageService::convertAndReplaceOriginal($session->thumbnail_path, $titleSlug);
@@ -30,20 +54,6 @@ class CourseSession extends Model
                     $session->thumbnail_path = $newThumbnail;
                 }
             }
-        });
-
-        static::created(function ($session) {
-            static::resequenceSessions((int) $session->id, (int) $session->sort_order);
-        });
-
-        static::updated(function ($session) {
-            if ($session->wasChanged('sort_order')) {
-                static::resequenceSessions((int) $session->id, (int) $session->sort_order);
-            }
-        });
-
-        static::deleted(function () {
-            static::resequenceSessions();
         });
     }
 

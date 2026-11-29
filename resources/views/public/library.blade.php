@@ -376,12 +376,22 @@
                 </button>
             </div>
 
-            {{-- 3. LEAN HORIZONTAL TITLE STRIPS (Ordered by Admin sort_order) --}}
+            {{-- 3. LEAN HORIZONTAL TITLE STRIPS (Grouped by Module when named, ordered by Admin sort_order) --}}
+            @php
+                $groupedByModule = $sessions->groupBy(fn($s) => $s->module->name ?? 'Unnamed');
+                $showModuleHeaders = $groupedByModule->keys()->reject(fn($name) => strtolower((string) $name) === 'unnamed')->isNotEmpty();
+            @endphp
             <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                @forelse($sessions as $session)
+                @forelse($groupedByModule as $modName => $modSessions)
+                    @if($showModuleHeaders)
+                        <div style="padding: 0.75rem 0.25rem 0.2rem 0.25rem; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: #38bdf8;">
+                            {{ $modName }}
+                        </div>
+                    @endif
+                    @foreach($modSessions as $session)
                     @php
                         $sessionFreeCount = $session->units->filter(fn($u) => $u->is_published && ($u->is_free_sample || $u->is_registered_only))->count();
-                        $modTitle = $session->module->name ?? 'Course';
+                        $modTitle = $session->module->name ?? 'Unnamed';
                     @endphp
                     <div x-show="matchesFilter(@js($session->title), @js($modTitle), {{ $sessionFreeCount > 0 ? 'true' : 'false' }})">
                         <div style="display: flex; flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 0.7rem; padding: 0.5rem 0.75rem; border-radius: 0.9rem; background: {{ $session->is_last_attended ? 'rgba(0, 194, 232, 0.1)' : '#131c2e' }}; border: {{ $session->is_last_attended ? '1.5px solid #00c2e8' : '1px solid rgba(255,255,255,0.09)' }};">
@@ -422,6 +432,7 @@
                             </div>
                         </div>
                     </div>
+                    @endforeach
                 @empty
                     <div style="padding: 3rem 1.5rem; text-align: center; background: rgba(255,255,255,0.03); border-radius: 1.25rem; border: 1px solid rgba(255,255,255,0.08);">
                         <h3 style="font-size: 1.2rem; font-weight: 900; color: #ffffff; margin: 0;">New Courses Incoming</h3>

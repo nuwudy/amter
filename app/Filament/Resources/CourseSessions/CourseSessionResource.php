@@ -33,8 +33,24 @@ class CourseSessionResource extends Resource
                 // 1. Select the Module
                 Select::make('module_id')
                     ->relationship('module', 'name')
-                    ->required()
-                    ->label('Module'),
+                    ->searchable()
+                    ->preload()
+                    ->nullable()
+                    ->placeholder('Unnamed (Default)')
+                    ->createOptionForm([
+                        TextInput::make('name')
+                            ->label('Module Name')
+                            ->required()
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                        TextInput::make('slug')
+                            ->required(),
+                        Select::make('course_id')
+                            ->relationship('course', 'title')
+                            ->default(fn () => \App\Models\Course::query()->value('id'))
+                            ->required(),
+                    ])
+                    ->label('Module (Optional — defaults to Unnamed)'),
 
                 // 2. Title (Auto-generates slug)
                 TextInput::make('title')
@@ -82,7 +98,7 @@ class CourseSessionResource extends Resource
                     ->numeric()
                     ->required()
                     ->default(fn () => ((int) (\App\Models\CourseSession::max('sort_order') ?? 0)) + 1)
-                    ->helperText('Set 1 for the top card; other cards shift automatically.'),
+                    ->helperText('Use milestone numbers like 1, 2, 3... then 101, 102... or 201, 202... Exact numbers and gaps are preserved.'),
             ]);
     }
 
