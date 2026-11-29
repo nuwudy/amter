@@ -593,6 +593,11 @@ class UnitResource extends Resource
                                             ->rows(4)
                                             ->placeholder('e.g. I remember my childhood very clearly. The river flowed quietly past the old stone house.'),
 
+                                        \Filament\Forms\Components\Textarea::make('meaning_malayalam')
+                                            ->label('Malayalam Translation (Optional)')
+                                            ->rows(3)
+                                            ->placeholder('e.g. എന്റെ കുട്ടിക്കാലം എനിക്ക് വളരെ വ്യക്തമായി ഓർമ്മയുണ്ട്...'),
+
                                         \Filament\Forms\Components\FileUpload::make('image_path')
                                             ->label('Storybook Illustration (Optional)')
                                             ->image()
@@ -615,11 +620,6 @@ class UnitResource extends Resource
                                         \Filament\Forms\Components\TextInput::make('custom_image_url')
                                             ->label('OR Paste Image Link / Path')
                                             ->placeholder('e.g. media-library/scene-1.webp'),
-
-                                        \Filament\Forms\Components\Textarea::make('meaning_malayalam')
-                                            ->label('Malayalam Translation (Optional)')
-                                            ->rows(3)
-                                            ->placeholder('e.g. എന്റെ കുട്ടിക്കാലം എനിക്ക് വളരെ വ്യക്തമായി ഓർമ്മയുണ്ട്...'),
 
                                         \Filament\Forms\Components\FileUpload::make('audio_path')
                                             ->label('ElevenLabs / Narration Audio (MP3, Optional)')
