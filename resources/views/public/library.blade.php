@@ -383,42 +383,43 @@
                         $sessionFreeCount = $session->units->filter(fn($u) => $u->is_published && ($u->is_free_sample || $u->is_registered_only))->count();
                         $modTitle = $session->module->name ?? 'Course';
                     @endphp
-                    <div x-show="matchesFilter(@js($session->title), @js($modTitle), {{ $sessionFreeCount > 0 ? 'true' : 'false' }})"
-                         style="display: flex !important; flex-direction: row !important; align-items: center !important; flex-wrap: nowrap !important; gap: 0.7rem; padding: 0.5rem 0.7rem; border-radius: 0.9rem; background: {{ $session->is_last_attended ? 'rgba(0, 194, 232, 0.1)' : '#131c2e' }}; border: {{ $session->is_last_attended ? '1.5px solid #00c2e8' : '1px solid rgba(255,255,255,0.09)' }};">
+                    <div x-show="matchesFilter(@js($session->title), @js($modTitle), {{ $sessionFreeCount > 0 ? 'true' : 'false' }})">
+                        <div style="display: flex; flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 0.7rem; padding: 0.5rem 0.75rem; border-radius: 0.9rem; background: {{ $session->is_last_attended ? 'rgba(0, 194, 232, 0.1)' : '#131c2e' }}; border: {{ $session->is_last_attended ? '1.5px solid #00c2e8' : '1px solid rgba(255,255,255,0.09)' }};">
 
-                        {{-- Left Small Thumbnail --}}
-                        <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
-                           style="width: 48px; height: 38px; border-radius: 0.55rem; overflow: hidden; flex-shrink: 0; background: #090d16; display: block;">
-                            @if($session->thumbnail_path)
-                                <x-image :src="$session->thumbnail_path"
-                                         :width="96"
-                                         :height="76"
-                                         alt="{{ $session->title }}"
-                                         style="width: 100%; height: 100%; object-fit: cover; display: block;" />
-                            @else
-                                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 0.6rem; font-weight: 900; text-transform: uppercase;">
-                                    amter
-                                </div>
-                            @endif
-                        </a>
-
-                        {{-- Middle: Lean Single-Line Title --}}
-                        <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
-                           style="flex: 1 1 0%; min-width: 0; font-size: 0.9rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; display: block;">
-                            {{ $session->title }}
-                        </a>
-
-                        {{-- Right: Optional Free Pill + Arrow --}}
-                        <div style="display: flex !important; flex-direction: row !important; align-items: center !important; gap: 0.4rem; flex-shrink: 0;">
-                            @if($sessionFreeCount > 0)
-                                <span style="background: #10b981; color: #ffffff; padding: 0.14rem 0.45rem; border-radius: 9999px; font-size: 0.62rem; font-weight: 900; text-transform: uppercase; white-space: nowrap;">
-                                    Free
-                                </span>
-                            @endif
+                            {{-- Left Small Thumbnail --}}
                             <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
-                               style="width: 28px; height: 28px; border-radius: 9999px; background: rgba(0, 194, 232, 0.16); color: #38bdf8; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; text-decoration: none;">
-                                →
+                               style="width: 48px; height: 38px; border-radius: 0.55rem; overflow: hidden; flex-shrink: 0; background: #090d16; display: block;">
+                                @if($session->thumbnail_path)
+                                    <x-image :src="$session->thumbnail_path"
+                                             :width="96"
+                                             :height="76"
+                                             alt="{{ $session->title }}"
+                                             style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                                @else
+                                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 0.6rem; font-weight: 900; text-transform: uppercase;">
+                                        amter
+                                    </div>
+                                @endif
                             </a>
+
+                            {{-- Middle: Lean Single-Line Title --}}
+                            <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
+                               style="flex: 1 1 0%; min-width: 0; font-size: 0.9rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; display: block;">
+                                {{ $session->title }}
+                            </a>
+
+                            {{-- Right: Optional Free Pill + Arrow --}}
+                            <div style="display: flex; flex-direction: row; align-items: center; gap: 0.45rem; flex-shrink: 0;">
+                                @if($sessionFreeCount > 0)
+                                    <span style="background: #10b981; color: #ffffff; padding: 0.14rem 0.45rem; border-radius: 9999px; font-size: 0.62rem; font-weight: 900; text-transform: uppercase; white-space: nowrap;">
+                                        Free
+                                    </span>
+                                @endif
+                                <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
+                                   style="width: 28px; height: 28px; border-radius: 9999px; background: rgba(0, 194, 232, 0.16); color: #38bdf8; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; text-decoration: none;">
+                                    →
+                                </a>
+                            </div>
                         </div>
                     </div>
                 @empty
