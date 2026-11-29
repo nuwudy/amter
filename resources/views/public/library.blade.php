@@ -456,110 +456,67 @@
                 @endforeach
             </div>
 
-            {{-- 3. SESSIONS GRID (2 columns mobile, 3 tablet, 4 desktop) --}}
-            <div class="amter-lib-grid">
+            {{-- 3. SESSIONS STRIP LIST (Ordered by Admin sort_order) --}}
+            <div style="display: flex; flex-direction: column; gap: 0.65rem; max-width: 860px; margin: 0 auto;">
                 @forelse($sessions as $session)
                     @php
                         $sessionFreeCount = $session->units->filter(fn($u) => $u->is_published && ($u->is_free_sample || $u->is_registered_only))->count();
                         $hasGuestFree = $session->units->contains('is_free_sample', true);
-                        $resumeUnit = $session->resume_unit;
-                        $resumeRawTitle = trim((string) ($resumeUnit?->title ?? '1'));
-                        $resumeLessonText = ctype_digit($resumeRawTitle) ? "Lesson {$resumeRawTitle}" : $resumeRawTitle;
                         $modTitle = $session->module->name ?? 'Course';
                     @endphp
-                    <div class="amter-lib-card {{ $session->is_last_attended ? 'amter-lib-card-featured' : '' }}"
-                         x-show="matchesFilter(@js($session->title), @js($modTitle), {{ $sessionFreeCount > 0 ? 'true' : 'false' }})">
+                    <div x-show="matchesFilter(@js($session->title), @js($modTitle), {{ $sessionFreeCount > 0 ? 'true' : 'false' }})"
+                         style="display: flex; align-items: center; gap: 0.85rem; padding: 0.65rem 0.85rem; border-radius: 1rem; background: {{ $session->is_last_attended ? 'rgba(0, 194, 232, 0.1)' : '#131c2e' }}; border: {{ $session->is_last_attended ? '1.5px solid #00c2e8' : '1px solid rgba(255,255,255,0.1)' }}; transition: border-color 0.2s;">
 
-                        {{-- Poster Thumbnail --}}
-                        <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif class="amter-lib-card-poster">
+                        {{-- Left Small Thumbnail --}}
+                        <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
+                           style="width: 60px; height: 48px; border-radius: 0.7rem; overflow: hidden; flex-shrink: 0; background: #090d16; display: block;">
                             @if($session->thumbnail_path)
                                 <x-image :src="$session->thumbnail_path"
-                                         :width="360"
-                                         :height="200"
-                                         alt="{{ $session->title }}" />
+                                         :width="120"
+                                         :height="96"
+                                         alt="{{ $session->title }}"
+                                         style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                             @else
-                                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #475569; font-weight: 900; text-transform: uppercase;">
+                                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 0.65rem; font-weight: 900; text-transform: uppercase;">
                                     amter
-                                </div>
-                            @endif
-
-                            {{-- Gradient Overlay --}}
-                            <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(9, 13, 22, 0.92) 0%, rgba(9, 13, 22, 0.25) 55%, rgba(9, 13, 22, 0.15) 100%);"></div>
-
-                            {{-- Top Left Badge --}}
-                            @if($session->is_last_attended)
-                                <div style="position: absolute; top: 0.55rem; left: 0.55rem; background: #00c2e8; color: #090d16; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.62rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; box-shadow: 0 4px 10px rgba(0,0,0,0.4);">
-                                    ● Last Attended
-                                </div>
-                            @elseif($sessionFreeCount > 0)
-                                <div style="position: absolute; top: 0.55rem; left: 0.55rem; display: inline-flex; align-items: center; gap: 0.25rem; background: {{ $hasGuestFree ? '#10b981' : '#2563eb' }}; color: #ffffff; padding: 0.18rem 0.55rem; border-radius: 9999px; font-size: 0.62rem; font-weight: 900; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.4);">
-                                    <span style="background: #ffffff; color: {{ $hasGuestFree ? '#047857' : '#1d4ed8' }}; padding: 0 0.3rem; border-radius: 9999px; font-weight: 900;">{{ $sessionFreeCount }}</span>
-                                    <span>Free</span>
-                                </div>
-                            @else
-                                <div style="position: absolute; top: 0.55rem; left: 0.55rem; background: rgba(15, 23, 42, 0.88); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); padding: 0.18rem 0.55rem; border-radius: 9999px; font-size: 0.62rem; font-weight: 800; text-transform: uppercase;">
-                                    ★ Premium
-                                </div>
-                            @endif
-
-                            {{-- Top Right Module Badge --}}
-                            <div style="position: absolute; top: 0.55rem; right: 0.55rem; background: rgba(9, 13, 22, 0.8); border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0; padding: 0.18rem 0.55rem; border-radius: 9999px; font-size: 0.58rem; font-weight: 800; text-transform: uppercase;">
-                                {{ $modTitle }}
-                            </div>
-
-                            {{-- Bottom Lesson Count / Next Lesson --}}
-                            <div style="position: absolute; bottom: 0.5rem; left: 0.6rem; right: 0.6rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; font-weight: 800; color: #ffffff;">
-                                <span style="background: rgba(9, 13, 22, 0.65); padding: 0.15rem 0.5rem; border-radius: 0.4rem; border: 1px solid rgba(255,255,255,0.1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                    {{ $session->is_started ? "Next: {$resumeLessonText}" : "{$session->units_count} Lessons" }}
-                                </span>
-                                @if($session->completed_count > 0)
-                                    <span style="color: #34d399; background: rgba(6, 78, 59, 0.85); padding: 0.12rem 0.45rem; border-radius: 0.4rem; font-size: 0.64rem;">
-                                        {{ $session->completed_count }}/{{ $session->units_count }}
-                                    </span>
-                                @endif
-                            </div>
-
-                            {{-- Progress Bar --}}
-                            @if($session->is_started)
-                                <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: #090d16;">
-                                    <div style="height: 100%; width: {{ max(6, $session->progress_percent) }}%; background: linear-gradient(90deg, #00c2e8, #10b981);"></div>
                                 </div>
                             @endif
                         </a>
 
-                        {{-- Card Content --}}
-                        <div class="amter-lib-card-body">
-                            <div>
-                                @if(!$session->is_hidden)
-                                    <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif style="text-decoration: none;">
-                                        <h3 style="font-size: 0.95rem; font-weight: 800; color: #ffffff; margin: 0 0 0.3rem 0; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                                            {{ $session->title }}
-                                        </h3>
-                                    </a>
+                        {{-- Middle: Title Name in a Single Strip --}}
+                        <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
+                           style="flex: 1; min-width: 0; text-decoration: none; display: flex; flex-direction: column; gap: 0.15rem;">
+                            <span style="font-size: 0.94rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                {{ $session->title }}
+                            </span>
+                            <span style="font-size: 0.7rem; color: #94a3b8; font-weight: 600;">
+                                {{ $modTitle }} &bull; {{ $session->units_count }} lessons
+                                @if($session->completed_count > 0)
+                                    &bull; <span style="color: #34d399;">{{ $session->completed_count }}/{{ $session->units_count }} done</span>
                                 @endif
+                            </span>
+                        </a>
 
-                                @if($session->description)
-                                    <p style="font-size: 0.73rem; color: #94a3b8; margin: 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                                        {{ $session->description }}
-                                    </p>
-                                @endif
-                            </div>
-
-                            <div style="display: flex; flex-direction: column; gap: 0.42rem;">
-                                <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif class="amter-lib-btn-primary">
-                                    <span>▶ {{ $session->cta_label }}</span>
-                                </a>
-
-                                <button type="button"
-                                        @click="openSessionModal({{ $session->id }})"
-                                        class="amter-lib-btn-secondary">
-                                    <span>☰ All {{ $session->units_count }} Lessons</span>
-                                </button>
-                            </div>
+                        {{-- Right: Free/Badge + All Lessons + Arrow --}}
+                        <div style="display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0;">
+                            @if($sessionFreeCount > 0)
+                                <span style="background: {{ $hasGuestFree ? '#10b981' : '#2563eb' }}; color: #ffffff; padding: 0.18rem 0.5rem; border-radius: 9999px; font-size: 0.64rem; font-weight: 900; text-transform: uppercase;">
+                                    {{ $sessionFreeCount }} Free
+                                </span>
+                            @endif
+                            <button type="button"
+                                    @click="openSessionModal({{ $session->id }})"
+                                    style="background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12); padding: 0.35rem 0.6rem; border-radius: 0.6rem; font-size: 0.7rem; font-weight: 700; cursor: pointer;">
+                                ☰
+                            </button>
+                            <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
+                               style="width: 34px; height: 34px; border-radius: 9999px; background: #00c2e8; color: #090d16; display: flex; align-items: center; justify-content: center; font-weight: 900; text-decoration: none; font-size: 0.85rem;">
+                                →
+                            </a>
                         </div>
                     </div>
                 @empty
-                    <div style="grid-column: 1 / -1; padding: 4rem 1.5rem; text-align: center; background: rgba(255,255,255,0.03); border-radius: 1.5rem; border: 1px solid rgba(255,255,255,0.08);">
+                    <div style="padding: 4rem 1.5rem; text-align: center; background: rgba(255,255,255,0.03); border-radius: 1.5rem; border: 1px solid rgba(255,255,255,0.08);">
                         <h3 style="font-size: 1.35rem; font-weight: 900; color: #ffffff; margin: 0;">New Courses Incoming</h3>
                         <p style="margin-top: 0.5rem; color: #94a3b8; font-size: 0.88rem;">We are preparing new interactive sessions. Check back shortly!</p>
                     </div>

@@ -31,7 +31,7 @@
         ],
         [
             'question' => "Can I try Amter Spoken English classes for free?",
-            'answer' => "Yes! Click 'Go to Classes' to immediately try our free sample lessons and register a 100% free account (no credit card required) to unlock even more free interactive sessions."
+            'answer' => "Yes! Click 'Go to Your Play Area' to immediately try our free sample lessons and register a 100% free account (no credit card required) to unlock even more free interactive sessions."
         ],
         [
             'question' => "Will Amter help me with job interviews, IELTS/OET, and NRI career growth?",
@@ -116,11 +116,11 @@
                 </p>
 
                 @php
-                    $classesUrl = route('public.library');
+                    $playAreaUrl = auth()->check() ? route('filament.student.pages.dashboard') : route('public.play-area');
                 @endphp
                 <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 mb-8">
-                    <a href="{{ $classesUrl }}" class="bg-primary-500 text-slate-950 px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-400 transition-all hover:scale-105 shadow-lg shadow-primary-500/20 animate-shine text-center">
-                        Go to Classes
+                    <a href="{{ $playAreaUrl }}" class="bg-primary-500 text-slate-950 px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-400 transition-all hover:scale-105 shadow-lg shadow-primary-500/20 animate-shine text-center">
+                        Go to Your Play Area
                     </a>
                     <a href="{{ route('pricing') }}" class="inline-flex justify-center items-center bg-white/10 text-white border border-white/20 px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all hover:scale-105 shadow-lg text-center">
                         See Pricing
@@ -481,7 +481,7 @@
             </div>
 
             <div class="text-center">
-                <a href="{{ $classesUrl }}" class="inline-flex items-center gap-2 bg-gradient-to-r from-primary-500 to-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:scale-105 shadow-lg shadow-primary-500/20 transition-all">
+                <a href="{{ $playAreaUrl }}" class="inline-flex items-center gap-2 bg-gradient-to-r from-primary-500 to-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:scale-105 shadow-lg shadow-primary-500/20 transition-all">
                     Start Learning Now
                     <svg class="w-5 h-5 shrink-0" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                 </a>

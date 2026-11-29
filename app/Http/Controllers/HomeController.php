@@ -28,6 +28,17 @@ class HomeController extends Controller
         return view('home', compact('courses', 'reviews'));
     }
 
+    public function playArea(Request $request)
+    {
+        if (auth()->check()) {
+            return redirect()->route('filament.student.pages.dashboard');
+        }
+
+        $libraryData = self::buildMovieLibraryData($request);
+
+        return view('public.play-area', $libraryData);
+    }
+
     /**
      * Movie-platform style Course Sessions Library for both First-Comers (Guests) and Logged-in Students.
      */

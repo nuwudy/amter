@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PaymentController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/play-area', [HomeController::class, 'playArea'])->name('public.play-area');
 Route::get('/library', [HomeController::class, 'library'])->name('public.library');
 Route::get('/tts-stream', [HomeController::class, 'ttsStream'])->name('tts.stream');
 Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index']);

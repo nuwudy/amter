@@ -244,6 +244,63 @@
             </div>
         </div>
 
+        {{-- 0. PLAY AREA APP LAUNCHER WIDGETS --}}
+        @php
+            $totalXp = $user->completedUnits()->count() * 100;
+            $storySession = $sessions->first(fn($s) => str_contains(strtolower($s->title ?? ''), 'water') || str_contains(strtolower($s->title ?? ''), 'story'));
+            $storyUrl = $storySession?->target_url ?? route('public.library');
+            $reviewUrl = $heroSession?->target_url ?? route('public.library');
+        @endphp
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem;">
+            <a href="{{ route('public.library') }}" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 1.15rem; padding: 0.95rem; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
+                <div style="width: 42px; height: 42px; border-radius: 0.85rem; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">📚</div>
+                <div style="min-width: 0;">
+                    <div style="font-weight: 800; font-size: 0.9rem;">Classes</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">{{ $sessions->count() }} strips</div>
+                </div>
+            </a>
+
+            <a href="{{ $reviewUrl }}" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 1.15rem; padding: 0.95rem; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
+                <div style="width: 42px; height: 42px; border-radius: 0.85rem; background: #d1fae5; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">🔁</div>
+                <div style="min-width: 0;">
+                    <div style="font-weight: 800; font-size: 0.9rem;">Review</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">Quick practice</div>
+                </div>
+            </a>
+
+            <a href="{{ route('pricing') }}" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 1.15rem; padding: 0.95rem; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
+                <div style="width: 42px; height: 42px; border-radius: 0.85rem; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">👑</div>
+                <div style="min-width: 0;">
+                    <div style="font-weight: 800; font-size: 0.9rem;">Plans</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">{{ $isPaid ? 'Active' : 'Upgrade' }}</div>
+                </div>
+            </a>
+
+            <a href="{{ route('filament.student.pages.milestones') }}" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 1.15rem; padding: 0.95rem; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
+                <div style="width: 42px; height: 42px; border-radius: 0.85rem; background: #f3e8ff; color: #7c3aed; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">⭐</div>
+                <div style="min-width: 0;">
+                    <div style="font-weight: 800; font-size: 0.9rem;">Points</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">{{ number_format($totalXp) }} XP</div>
+                </div>
+            </a>
+
+            <a href="{{ $storyUrl }}" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 1.15rem; padding: 0.95rem; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
+                <div style="width: 42px; height: 42px; border-radius: 0.85rem; background: #ffedd5; color: #ea580c; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">📖</div>
+                <div style="min-width: 0;">
+                    <div style="font-weight: 800; font-size: 0.9rem;">Storybook</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">Read &amp; speak</div>
+                </div>
+            </a>
+
+            <a href="{{ route('filament.student.pages.profile') }}" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 1.15rem; padding: 0.95rem; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
+                <div style="width: 42px; height: 42px; border-radius: 0.85rem; background: #f1f5f9; color: #334155; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">👤</div>
+                <div style="min-width: 0;">
+                    <div style="font-weight: 800; font-size: 0.9rem;">Profile</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">Account</div>
+                </div>
+            </a>
+        </div>
+
         {{-- 1. STREAK & MASTERY STATS --}}
         <div style="margin-bottom: 1.75rem;">
             @livewire(\App\Filament\Widgets\MasteryStats::class)
