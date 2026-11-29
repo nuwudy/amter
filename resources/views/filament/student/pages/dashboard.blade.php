@@ -292,7 +292,7 @@
                 </div>
             </a>
 
-            <a href="{{ route('filament.student.pages.profile') }}" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 1.15rem; padding: 0.95rem; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
+            <a href="{{ filament()->getProfileUrl() ?? url('/app/profile') }}" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 1.15rem; padding: 0.95rem; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
                 <div style="width: 42px; height: 42px; border-radius: 0.85rem; background: #f1f5f9; color: #334155; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">👤</div>
                 <div style="min-width: 0;">
                     <div style="font-weight: 800; font-size: 0.9rem;">Profile</div>
