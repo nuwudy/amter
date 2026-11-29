@@ -60,6 +60,7 @@ class HomeController extends Controller
         $sessions = CourseSession::with(['module', 'units' => function ($query) {
             $query->where('is_published', true)->orderBy('sort_order', 'asc');
         }])
+            ->where('is_hidden', false)
             ->withCount(['units' => function ($q) {
                 $q->where('is_published', true);
             }])

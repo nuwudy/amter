@@ -307,218 +307,123 @@
     <div class="amter-lib-container">
 
         {{-- 1. HERO SPOTLIGHT BANNER: Last Class Attended (or Featured Free Session for First-Comers) --}}
+        {{-- 1. LEAN CONTINUE WHERE YOU LEFT OFF STRIP --}}
         @if(isset($heroSession) && $heroSession)
             @php
                 $heroUnit = $heroSession->resume_unit;
                 $heroRawTitle = trim((string) ($heroUnit?->title ?? '1'));
                 $heroLessonLabel = ctype_digit($heroRawTitle) ? "Lesson {$heroRawTitle}" : $heroRawTitle;
             @endphp
-            <div class="amter-lib-hero">
-                <div class="amter-lib-hero-inner">
-                    {{-- Compact 16:9 Widescreen Poster --}}
-                    <a href="{{ $heroSession->target_url }}" @if($heroSession->target_onclick) onclick="{!! $heroSession->target_onclick !!}" @endif class="amter-lib-hero-poster">
-                        @if($heroSession->thumbnail_path)
-                            <x-image :src="$heroSession->thumbnail_path" :width="480" :height="270" alt="{{ $heroSession->title }}" />
-                        @else
-                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #475569; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1.5rem;">amter</div>
-                        @endif
-
-                        {{-- Play Button Overlay --}}
-                        <div style="position: absolute; inset: 0; background: rgba(9, 13, 22, 0.28); display: flex; align-items: center; justify-content: center;">
-                            <div class="amter-lib-play-circle">
-                                <svg style="width: 24px; height: 24px; margin-left: 2px;" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-                            </div>
-                        </div>
-
-                        {{-- Bottom Progress Strip --}}
-                        @if($heroSession->progress_percent > 0)
-                            <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 5px; background: rgba(9, 13, 22, 0.85);">
-                                <div style="height: 100%; width: {{ max(6, $heroSession->progress_percent) }}%; background: linear-gradient(90deg, #00c2e8, #10b981);"></div>
-                            </div>
-                        @endif
-                    </a>
-
-                    {{-- Spotlight Details --}}
-                    <div style="flex: 1; min-width: 0;">
-                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem;">
-                            @if($hasHistory)
-                                <span style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.8rem; border-radius: 9999px; background: rgba(0, 194, 232, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #38bdf8; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em;">
-                                    <span style="width: 7px; height: 7px; border-radius: 9999px; background: #00c2e8;"></span>
-                                    Continue Where You Left Off
-                                </span>
-                            @else
-                                <span style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.8rem; border-radius: 9999px; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em;">
-                                    <span style="width: 7px; height: 7px; border-radius: 9999px; background: #10b981;"></span>
-                                    Featured Free Session &bull; Start Here
-                                </span>
-                            @endif
-
-                            <span style="padding: 0.28rem 0.75rem; border-radius: 9999px; background: rgba(255, 255, 255, 0.09); color: #cbd5e1; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">
-                                {{ $heroSession->module->name ?? 'Course Session' }}
-                            </span>
-                        </div>
-
-                        <h1 style="font-size: clamp(1.45rem, 3vw, 2.25rem); font-weight: 900; color: #ffffff; margin: 0 0 0.35rem 0; line-height: 1.2;">
-                            {{ $heroSession->title }}
-                        </h1>
-
-                        <p style="font-size: 0.92rem; color: #38bdf8; font-weight: 700; margin: 0 0 0.65rem 0;">
-                            Up Next: <span style="color: #ffffff;">{{ $heroLessonLabel }}</span>
-                            <span style="color: #94a3b8; font-weight: 600;">&bull; {{ $heroSession->units_count }} Interactive Lessons</span>
-                        </p>
-
-                        @if($heroSession->description)
-                            <p style="font-size: 0.84rem; color: #cbd5e1; margin: 0 0 1rem 0; max-width: 640px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                                {{ $heroSession->description }}
-                            </p>
-                        @endif
-
-                        @if($heroSession->is_started)
-                            <div style="max-width: 380px; margin-bottom: 1.1rem;">
-                                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 800; color: #cbd5e1; margin-bottom: 0.35rem;">
-                                    <span>Your Progress</span>
-                                    <span style="color: #38bdf8;">{{ $heroSession->completed_count }} / {{ $heroSession->units_count }} Mastered ({{ $heroSession->progress_percent }}%)</span>
-                                </div>
-                                <div style="height: 7px; background: rgba(255,255,255,0.1); border-radius: 9999px; overflow: hidden;">
-                                    <div style="height: 100%; width: {{ max(5, $heroSession->progress_percent) }}%; background: linear-gradient(90deg, #00c2e8, #10b981); border-radius: 9999px;"></div>
-                                </div>
-                            </div>
-                        @endif
-
-                        {{-- Action Buttons --}}
-                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
-                            <a href="{{ $heroSession->target_url }}" @if($heroSession->target_onclick) onclick="{!! $heroSession->target_onclick !!}" @endif
-                               style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.65rem; border-radius: 9999px; background: linear-gradient(90deg, #00c2e8 0%, #38bdf8 100%); color: #090d16; font-size: 0.82rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; box-shadow: 0 10px 25px rgba(0, 194, 232, 0.35);">
-                                <svg style="width: 15px; height: 15px;" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-                                <span>{{ $heroSession->cta_label }}</span>
-                            </a>
-
-                            <button type="button"
-                                    @click="openSessionModal({{ $heroSession->id }})"
-                                    style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.3rem; border-radius: 9999px; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer;">
-                                <svg style="width: 15px; height: 15px; color: #38bdf8;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                                <span>All {{ $heroSession->units_count }} Lessons</span>
-                            </button>
-                        </div>
+            <div style="max-width: 860px; margin: 0 auto 1.25rem auto; border-radius: 1rem; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1.5px solid rgba(56, 189, 248, 0.45); padding: 0.65rem 0.85rem; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 12px 28px -10px rgba(0, 194, 232, 0.22);">
+                <a href="{{ $heroSession->target_url }}" @if($heroSession->target_onclick) onclick="{!! $heroSession->target_onclick !!}" @endif
+                   style="width: 56px; height: 42px; border-radius: 0.65rem; overflow: hidden; flex-shrink: 0; background: #090d16; display: block;">
+                    @if($heroSession->thumbnail_path)
+                        <x-image :src="$heroSession->thumbnail_path" :width="120" :height="90" alt="{{ $heroSession->title }}" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                    @endif
+                </a>
+                <a href="{{ $heroSession->target_url }}" @if($heroSession->target_onclick) onclick="{!! $heroSession->target_onclick !!}" @endif
+                   style="flex: 1; min-width: 0; text-decoration: none;">
+                    <div style="font-size: 0.64rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: #38bdf8;">
+                        {{ $hasHistory ? '● Continue Where You Left Off' : '● Start Free' }}
                     </div>
-                </div>
+                    <div style="font-size: 0.94rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        {{ $heroSession->title }}
+                    </div>
+                    <div style="font-size: 0.7rem; color: #94a3b8; font-weight: 600;">
+                        {{ $heroLessonLabel }}
+                        @if($heroSession->progress_percent > 0)
+                            &bull; {{ $heroSession->progress_percent }}%
+                        @endif
+                    </div>
+                </a>
+                <a href="{{ $heroSession->target_url }}" @if($heroSession->target_onclick) onclick="{!! $heroSession->target_onclick !!}" @endif
+                   style="flex-shrink: 0; padding: 0.45rem 0.9rem; border-radius: 9999px; background: #00c2e8; color: #090d16; font-size: 0.74rem; font-weight: 900; text-decoration: none; white-space: nowrap;">
+                    ▶ Resume
+                </a>
             </div>
         @endif
 
-        {{-- 2. LIBRARY HEADER, SEARCH & CATEGORY FILTER PILLS --}}
-        <div id="courses">
-            <div class="amter-lib-toolbar">
-                <div>
-                    <span style="font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: #38bdf8; display: block; margin-bottom: 0.2rem;">Choose Any Session or Topic</span>
-                    <h2 style="font-size: 1.65rem; font-weight: 900; color: #ffffff; margin: 0;">Course Sessions Library</h2>
-                </div>
+        {{-- 2. LEAN LIBRARY HEADER & SEARCH --}}
+        <div id="courses" style="max-width: 860px; margin: 0 auto;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.85rem;">
+                <h2 style="font-size: 1.35rem; font-weight: 900; color: #ffffff; margin: 0;">Classes</h2>
 
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
-                    {{-- Quick Search Box --}}
-                    <div style="position: relative; min-width: 210px;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex: 1; justify-content: flex-end; min-width: 220px;">
+                    <div style="position: relative; flex: 1; max-width: 240px;">
                         <input type="text"
                                x-model="searchQuery"
-                               placeholder="Search sessions..."
-                               style="width: 100%; padding: 0.5rem 0.9rem 0.5rem 2.1rem; border-radius: 9999px; background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(255,255,255,0.14); color: #ffffff; font-size: 0.8rem; outline: none;">
-                        <svg style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: #94a3b8;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                               placeholder="Search classes..."
+                               style="width: 100%; padding: 0.42rem 0.8rem 0.42rem 1.95rem; border-radius: 9999px; background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(255,255,255,0.14); color: #ffffff; font-size: 0.78rem; outline: none;">
+                        <svg style="position: absolute; left: 0.7rem; top: 50%; transform: translateY(-50%); width: 13px; height: 13px; color: #94a3b8;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </div>
-
-                    @auth
-                        <a href="{{ route('filament.student.pages.dashboard') }}" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; background: rgba(30, 41, 59, 0.9); color: #e2e8f0; border-radius: 9999px; font-weight: 800; font-size: 0.78rem; border: 1px solid rgba(255,255,255,0.15); text-decoration: none;">
-                            <span>My Dashboard</span>
-                        </a>
-                    @endauth
-
-                    <a href="{{ url('/?review=1#reviews') }}" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.5rem 1rem; background: rgba(30, 41, 59, 0.9); color: #cbd5e1; border-radius: 9999px; font-weight: 800; font-size: 0.78rem; border: 1px solid rgba(255,255,255,0.15); text-decoration: none;">
-                        <span style="color: #fbbf24;">★</span> Reviews
+                    <a href="{{ auth()->check() ? route('filament.student.pages.dashboard') : route('public.play-area') }}" style="padding: 0.42rem 0.85rem; background: rgba(30, 41, 59, 0.9); color: #e2e8f0; border-radius: 9999px; font-weight: 800; font-size: 0.75rem; border: 1px solid rgba(255,255,255,0.15); text-decoration: none; white-space: nowrap;">
+                        Play Area
                     </a>
                 </div>
             </div>
 
-            {{-- Category Filter Pills --}}
-            <div class="amter-lib-pills">
+            {{-- Compact Filter Pills (All vs Free only — no module clutter) --}}
+            <div class="amter-lib-pills" style="margin-bottom: 0.9rem;">
                 <button type="button" @click="selectedCategory = 'all'"
                         class="amter-lib-pill"
                         :class="selectedCategory === 'all' ? 'amter-lib-pill-active' : ''">
-                    All Sessions ({{ $sessions->count() }})
+                    All Classes ({{ $sessions->count() }})
                 </button>
                 <button type="button" @click="selectedCategory = 'free'"
                         class="amter-lib-pill"
                         :class="selectedCategory === 'free' ? 'amter-lib-pill-active' : ''">
                     🎁 Free Classes
                 </button>
-                @foreach($moduleNames as $modName)
-                    <button type="button" @click="selectedCategory = @js($modName)"
-                            class="amter-lib-pill"
-                            :class="selectedCategory === @js($modName) ? 'amter-lib-pill-active' : ''">
-                        {{ $modName }}
-                    </button>
-                @endforeach
             </div>
 
-            {{-- 3. SESSIONS STRIP LIST (Ordered by Admin sort_order) --}}
-            <div style="display: flex; flex-direction: column; gap: 0.65rem; max-width: 860px; margin: 0 auto;">
+            {{-- 3. LEAN HORIZONTAL TITLE STRIPS (Ordered by Admin sort_order) --}}
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
                 @forelse($sessions as $session)
                     @php
                         $sessionFreeCount = $session->units->filter(fn($u) => $u->is_published && ($u->is_free_sample || $u->is_registered_only))->count();
-                        $hasGuestFree = $session->units->contains('is_free_sample', true);
                         $modTitle = $session->module->name ?? 'Course';
                     @endphp
-                    <div x-show="matchesFilter(@js($session->title), @js($modTitle), {{ $sessionFreeCount > 0 ? 'true' : 'false' }})"
-                         style="display: flex; align-items: center; gap: 0.85rem; padding: 0.65rem 0.85rem; border-radius: 1rem; background: {{ $session->is_last_attended ? 'rgba(0, 194, 232, 0.1)' : '#131c2e' }}; border: {{ $session->is_last_attended ? '1.5px solid #00c2e8' : '1px solid rgba(255,255,255,0.1)' }}; transition: border-color 0.2s;">
+                    <a href="{{ $session->target_url }}"
+                       @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
+                       x-show="matchesFilter(@js($session->title), @js($modTitle), {{ $sessionFreeCount > 0 ? 'true' : 'false' }})"
+                       style="display: flex; align-items: center; flex-wrap: nowrap; gap: 0.75rem; padding: 0.5rem 0.7rem; border-radius: 0.9rem; background: {{ $session->is_last_attended ? 'rgba(0, 194, 232, 0.1)' : '#131c2e' }}; border: {{ $session->is_last_attended ? '1.5px solid #00c2e8' : '1px solid rgba(255,255,255,0.09)' }}; text-decoration: none;">
 
                         {{-- Left Small Thumbnail --}}
-                        <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
-                           style="width: 60px; height: 48px; border-radius: 0.7rem; overflow: hidden; flex-shrink: 0; background: #090d16; display: block;">
+                        <div style="width: 48px; height: 38px; border-radius: 0.55rem; overflow: hidden; flex-shrink: 0; background: #090d16;">
                             @if($session->thumbnail_path)
                                 <x-image :src="$session->thumbnail_path"
-                                         :width="120"
-                                         :height="96"
+                                         :width="96"
+                                         :height="76"
                                          alt="{{ $session->title }}"
                                          style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                             @else
-                                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 0.65rem; font-weight: 900; text-transform: uppercase;">
+                                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 0.6rem; font-weight: 900; text-transform: uppercase;">
                                     amter
                                 </div>
                             @endif
-                        </a>
+                        </div>
 
-                        {{-- Middle: Title Name in a Single Strip --}}
-                        <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
-                           style="flex: 1; min-width: 0; text-decoration: none; display: flex; flex-direction: column; gap: 0.15rem;">
-                            <span style="font-size: 0.94rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                {{ $session->title }}
-                            </span>
-                            <span style="font-size: 0.7rem; color: #94a3b8; font-weight: 600;">
-                                {{ $modTitle }} &bull; {{ $session->units_count }} lessons
-                                @if($session->completed_count > 0)
-                                    &bull; <span style="color: #34d399;">{{ $session->completed_count }}/{{ $session->units_count }} done</span>
-                                @endif
-                            </span>
-                        </a>
+                        {{-- Middle: Lean Single-Line Title --}}
+                        <span style="flex: 1; min-width: 0; font-size: 0.9rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                            {{ $session->title }}
+                        </span>
 
-                        {{-- Right: Free/Badge + All Lessons + Arrow --}}
+                        {{-- Right: Optional Free Pill + Arrow --}}
                         <div style="display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0;">
                             @if($sessionFreeCount > 0)
-                                <span style="background: {{ $hasGuestFree ? '#10b981' : '#2563eb' }}; color: #ffffff; padding: 0.18rem 0.5rem; border-radius: 9999px; font-size: 0.64rem; font-weight: 900; text-transform: uppercase;">
-                                    {{ $sessionFreeCount }} Free
+                                <span style="background: #10b981; color: #ffffff; padding: 0.14rem 0.45rem; border-radius: 9999px; font-size: 0.62rem; font-weight: 900; text-transform: uppercase;">
+                                    Free
                                 </span>
                             @endif
-                            <button type="button"
-                                    @click="openSessionModal({{ $session->id }})"
-                                    style="background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12); padding: 0.35rem 0.6rem; border-radius: 0.6rem; font-size: 0.7rem; font-weight: 700; cursor: pointer;">
-                                ☰
-                            </button>
-                            <a href="{{ $session->target_url }}" @if($session->target_onclick) onclick="{!! $session->target_onclick !!}" @endif
-                               style="width: 34px; height: 34px; border-radius: 9999px; background: #00c2e8; color: #090d16; display: flex; align-items: center; justify-content: center; font-weight: 900; text-decoration: none; font-size: 0.85rem;">
+                            <span style="width: 28px; height: 28px; border-radius: 9999px; background: rgba(0, 194, 232, 0.16); color: #38bdf8; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem;">
                                 →
-                            </a>
+                            </span>
                         </div>
-                    </div>
+                    </a>
                 @empty
-                    <div style="padding: 4rem 1.5rem; text-align: center; background: rgba(255,255,255,0.03); border-radius: 1.5rem; border: 1px solid rgba(255,255,255,0.08);">
-                        <h3 style="font-size: 1.35rem; font-weight: 900; color: #ffffff; margin: 0;">New Courses Incoming</h3>
-                        <p style="margin-top: 0.5rem; color: #94a3b8; font-size: 0.88rem;">We are preparing new interactive sessions. Check back shortly!</p>
+                    <div style="padding: 3rem 1.5rem; text-align: center; background: rgba(255,255,255,0.03); border-radius: 1.25rem; border: 1px solid rgba(255,255,255,0.08);">
+                        <h3 style="font-size: 1.2rem; font-weight: 900; color: #ffffff; margin: 0;">New Courses Incoming</h3>
+                        <p style="margin-top: 0.4rem; color: #94a3b8; font-size: 0.85rem;">We are preparing new interactive sessions. Check back shortly!</p>
                     </div>
                 @endforelse
             </div>
