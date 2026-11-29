@@ -249,7 +249,7 @@
             $totalXp = $user->completedUnits()->count() * 100;
             $storySession = $sessions->first(fn($s) => str_contains(strtolower($s->title ?? ''), 'water') || str_contains(strtolower($s->title ?? ''), 'story'));
             $storyUrl = $storySession?->target_url ?? route('public.library');
-            $reviewUrl = $heroSession?->target_url ?? route('public.library');
+            $reviewUrl = $user->isAdmin() ? url('/admin/reviews') : url('/?review=1#reviews');
         @endphp
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem;">
             <a href="{{ route('public.library') }}" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 1.15rem; padding: 0.95rem; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
@@ -261,10 +261,10 @@
             </a>
 
             <a href="{{ $reviewUrl }}" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 1.15rem; padding: 0.95rem; text-decoration: none; color: #0f172a; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 12px rgba(15,23,42,0.04);">
-                <div style="width: 42px; height: 42px; border-radius: 0.85rem; background: #d1fae5; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">🔁</div>
+                <div style="width: 42px; height: 42px; border-radius: 0.85rem; background: #d1fae5; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">⭐</div>
                 <div style="min-width: 0;">
-                    <div style="font-weight: 800; font-size: 0.9rem;">Review</div>
-                    <div style="font-size: 0.72rem; color: #64748b;">Quick practice</div>
+                    <div style="font-weight: 800; font-size: 0.9rem;">Reviews</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">Student reviews</div>
                 </div>
             </a>
 

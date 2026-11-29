@@ -56,14 +56,14 @@
                 </div>
             </a>
 
-            {{-- 2. Review --}}
-            <a href="{{ $resumeUrl }}" style="background: #131c2e; border: 1px solid rgba(16,185,129,0.28); border-radius: 1.4rem; padding: 1.25rem; text-decoration: none; color: #ffffff; display: flex; flex-direction: column; gap: 0.65rem;">
+            {{-- 2. Reviews --}}
+            <a href="{{ url('/?review=1#reviews') }}" style="background: #131c2e; border: 1px solid rgba(16,185,129,0.28); border-radius: 1.4rem; padding: 1.25rem; text-decoration: none; color: #ffffff; display: flex; flex-direction: column; gap: 0.65rem;">
                 <div style="width: 48px; height: 48px; border-radius: 1rem; background: rgba(16,185,129,0.16); color: #34d399; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
-                    🔁
+                    💬
                 </div>
                 <div>
-                    <div style="font-size: 1.05rem; font-weight: 900;">Review</div>
-                    <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.15rem;">Practice &amp; revise clips</div>
+                    <div style="font-size: 1.05rem; font-weight: 900;">Reviews</div>
+                    <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.15rem;">Read &amp; write reviews</div>
                 </div>
             </a>
 
