@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\PromoCode;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,6 +31,7 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6'],
+            'promo_code' => ['nullable', 'string', 'max:50'],
         ];
 
         if ($request->filled('password_confirmation')) {
@@ -45,6 +47,16 @@ class RegisterController extends Controller
             'password.confirmed' => 'പാസ്‌വേഡ് സ്ഥിരീകരണം പൊരുത്തപ്പെടുന്നില്ല (Passwords do not match).',
         ]);
 
+        $promoCode = null;
+        if (filled($validated['promo_code'] ?? null)) {
+            $promoCode = PromoCode::findValidByCode($validated['promo_code']);
+            if (!$promoCode) {
+                return back()->withInput()->withErrors([
+                    'promo_code' => 'ഈ പ്രൊമോ കോഡ് സാധുവല്ല അല്ലെങ്കിൽ കാലാവധി കഴിഞ്ഞു (Invalid or expired promo code).',
+                ]);
+            }
+        }
+
         try {
             $user = User::create([
                 'name' => $validated['name'],
@@ -59,6 +71,14 @@ class RegisterController extends Controller
             $request->session()->regenerate();
             session()->flash('just_logged_in', true);
             \App\Http\Middleware\SingleDeviceLockdown::registerDevice($user, $request);
+
+            if ($promoCode) {
+                $promoCode->redeemForUser($user);
+                session()->forget('grant_english_trial');
+
+                return redirect()->route('filament.student.pages.dashboard')
+                    ->with('success', "Promo code {$promoCode->code} applied! Your {$promoCode->trial_days}-Day Free Full Access Trial is now active.");
+            }
 
             if (session()->pull('grant_english_trial')) {
                 $trialDays = max(1, (int) config('services.promo.trial_days', 7));

@@ -7,6 +7,7 @@ use App\Models\CourseSession;
 use App\Models\Module;
 use App\Models\Payment;
 use App\Models\Plan;
+use App\Models\PromoCode;
 use App\Models\Unit;
 use App\Models\User;
 use App\Services\RazorpayService;
@@ -183,5 +184,51 @@ class PromoTrialFunnelTest extends TestCase
         $this->assertTrue($user->fresh()->hasLifetimeCourseAccess());
         $this->assertFalse($user->fresh()->hasActiveTrial());
         $this->assertSame('Paid / Lifetime', $user->fresh()->enrollment_status_label);
+    }
+
+    public function test_registering_with_valid_promo_code_grants_trial_days_and_increments_uses(): void
+    {
+        $promo = PromoCode::create([
+            'code' => 'insta10',
+            'trial_days' => 10,
+            'max_uses' => 5,
+            'is_active' => true,
+        ]);
+
+        $response = $this->post(route('register.submit'), [
+            'name' => 'Code User',
+            'email' => 'codeuser@example.com',
+            'password' => 'secret123',
+            'promo_code' => '  INSTA10  ',
+        ]);
+
+        $response->assertRedirect(route('filament.student.pages.dashboard'));
+
+        $user = User::where('email', 'codeuser@example.com')->firstOrFail();
+        $this->assertTrue($user->hasActiveTrial());
+        $this->assertSame(10, $user->trialDaysRemaining());
+        $this->assertSame(1, $promo->fresh()->uses_count);
+    }
+
+    public function test_registering_with_invalid_or_expired_promo_code_fails_validation(): void
+    {
+        PromoCode::create([
+            'code' => 'EXPIRED7',
+            'trial_days' => 7,
+            'expires_at' => now()->subDay(),
+            'is_active' => true,
+        ]);
+
+        $response = $this->from(route('register'))
+            ->post(route('register.submit'), [
+                'name' => 'Bad Code User',
+                'email' => 'badcode@example.com',
+                'password' => 'secret123',
+                'promo_code' => 'EXPIRED7',
+            ]);
+
+        $response->assertRedirect(route('register'));
+        $response->assertSessionHasErrors('promo_code');
+        $this->assertDatabaseMissing('users', ['email' => 'badcode@example.com']);
     }
 }

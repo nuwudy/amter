@@ -75,15 +75,7 @@
                     </p>
                 </div>
 
-                <!-- Cute Segmented Tab Switcher -->
-                <div style="display: flex; gap: 4px; padding: 4px; background-color: #f1f5f9; border-radius: 1rem; border: 1px solid #e2e8f0; margin-bottom: 1.25rem;">
-                    <span style="flex: 1; text-align: center; padding: 0.5rem 0.25rem; font-size: 12px; font-weight: 800; color: #ffffff; background: linear-gradient(135deg, #f97316 0%, #ec4899 100%); border-radius: 0.75rem; box-shadow: 0 2px 6px rgba(249,115,22,0.3);">
-                        🔑 Login
-                    </span>
-                    <a href="{{ route('register') }}" style="flex: 1; text-align: center; padding: 0.5rem 0.25rem; font-size: 12px; font-weight: 700; color: #64748b; text-decoration: none; border-radius: 0.75rem; transition: all 0.2s;" onmouseover="this.style.color='#0f172a'" onmouseout="this.style.color='#64748b'">
-                        ✨ Register
-                    </a>
-                </div>
+                <!-- Login & Register kept cleanly separated -->
 
                 @if(session('info'))
                     <div class="mb-6 p-4 rounded-2xl bg-primary-50 border-2 border-primary-100 text-primary-900 text-xs sm:text-sm font-semibold flex items-center gap-3">
