@@ -33,13 +33,14 @@ class UsersTable
                         'student' => 'gray',
                         default => 'gray',
                     }),
-                TextColumn::make('membership_type')
-                    ->label('Membership')
+                TextColumn::make('enrollment_status_label')
+                    ->label('Enrollment Status')
                     ->badge()
-                    ->color(fn ($state) => match ($state) {
-                        'Admin' => 'danger',
-                        'Paid' => 'success',
-                        'Registered' => 'warning',
+                    ->color(fn (User $record) => match (true) {
+                        $record->isAdmin() => 'danger',
+                        $record->hasLifetimeCourseAccess() || ($record->subscription_expires_at && $record->subscription_expires_at->isFuture()) => 'success',
+                        $record->hasActiveTrial() => 'info',
+                        $record->hasExpiredTrial() => 'warning',
                         default => 'gray',
                     }),
                 \Filament\Tables\Columns\IconColumn::make('is_suspended')
@@ -75,6 +76,63 @@ class UsersTable
             ->actions([
                 \Filament\Actions\ViewAction::make(),
                 EditAction::make(),
+                Action::make('edit_trial_expiry')
+                    ->label('Edit Trial')
+                    ->icon('heroicon-o-clock')
+                    ->color('warning')
+                    ->form([
+                        Forms\Components\DateTimePicker::make('expires_at')
+                            ->label('Course Trial Expires At')
+                            ->helperText('Set a future/past date to extend or expire the trial, or leave empty for Lifetime Paid access.')
+                            ->default(fn (User $record) => $record->englishEnrollment()?->expires_at),
+                    ])
+                    ->action(function (User $record, array $data) {
+                        $course = \App\Models\Course::getEnglishCourse();
+                        if (!$course) {
+                            Notification::make()->title('No course found to update.')->danger()->send();
+                            return;
+                        }
+
+                        $expiresAt = $data['expires_at'] ? \Carbon\Carbon::parse($data['expires_at']) : null;
+                        $paymentStatus = $expiresAt === null ? 'paid' : 'trial';
+
+                        $exists = \Illuminate\Support\Facades\DB::table('course_user')
+                            ->where('user_id', $record->id)
+                            ->where('course_id', $course->id)
+                            ->exists();
+
+                        if ($exists) {
+                            $record->courses()->updateExistingPivot($course->id, [
+                                'expires_at' => $expiresAt,
+                                'payment_status' => $paymentStatus,
+                            ]);
+                        } else {
+                            $record->courses()->attach($course->id, [
+                                'starts_at' => now(),
+                                'expires_at' => $expiresAt,
+                                'payment_status' => $paymentStatus,
+                            ]);
+                        }
+
+                        $msg = $expiresAt
+                            ? 'Trial updated to expire on ' . $expiresAt->format('M d, Y H:i')
+                            : 'Converted to Paid / Lifetime access!';
+                        Notification::make()->title($msg)->success()->send();
+                    }),
+                Action::make('convert_to_paid')
+                    ->label('Convert to Full Paid')
+                    ->icon('heroicon-o-check-badge')
+                    ->color('success')
+                    ->requiresConfirmation()
+                    ->visible(fn (User $record): bool => !$record->isAdmin() && !$record->hasLifetimeCourseAccess())
+                    ->action(function (User $record) {
+                        $record->convertEnrollmentToPaid();
+
+                        Notification::make()
+                            ->title('User converted to Paid / Lifetime access!')
+                            ->success()
+                            ->send();
+                    }),
                 Action::make('grant_subscription')
                     ->label('Grant Sub')
                     ->icon('heroicon-o-gift')

@@ -21,6 +21,11 @@ class UnitController extends Controller
             }
 
             if (!$user->isPaid()) {
+                if ($user->hasExpiredTrial()) {
+                    return redirect()->route('trial.expired')
+                        ->with('warning', 'Your free trial has ended. Upgrade now to continue your English journey!');
+                }
+
                 return redirect()->route('pricing')->with('warning', 'This interactive lesson is exclusive to Premium Members. Upgrade your plan to unlock instant access!');
             }
 

@@ -60,6 +60,14 @@ class RegisterController extends Controller
             session()->flash('just_logged_in', true);
             \App\Http\Middleware\SingleDeviceLockdown::registerDevice($user, $request);
 
+            if (session()->pull('grant_english_trial')) {
+                $trialDays = max(1, (int) config('services.promo.trial_days', 7));
+                $user->grantEnglishTrial($trialDays);
+
+                return redirect()->route('filament.student.pages.dashboard')
+                    ->with('success', "You've unlocked a {$trialDays}-Day Free Full Access Trial to the English Course! Start learning now.");
+            }
+
             // Redirect back to intended page or Movie-Platform Student Dashboard
             return redirect()->intended(route('filament.student.pages.dashboard'))
                 ->with('success', 'സ്വാഗതം! നിങ്ങളുടെ ഫ്രീ അക്കൗണ്ട് വിജയകരമായി തയ്യാറായി. ഇപ്പോൾ കൂടുതൽ ക്ലാസ്സുകൾ ആസ്വദിക്കാം!');

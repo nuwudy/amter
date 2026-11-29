@@ -29,6 +29,18 @@ class Course extends Model
 
     public function enrolledUsers(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
-        return $this->belongsToMany(User::class)->withPivot(['starts_at', 'ends_at', 'payment_status'])->withTimestamps();
+        return $this->belongsToMany(User::class)->withPivot(['starts_at', 'ends_at', 'expires_at', 'payment_status'])->withTimestamps();
+    }
+
+    public static function getEnglishCourse(): ?self
+    {
+        return static::query()
+            ->where(function ($query) {
+                $query->where('slug', 'like', '%english%')
+                    ->orWhere('title', 'like', '%english%');
+            })
+            ->orderBy('id')
+            ->first()
+            ?? static::query()->orderBy('id')->first();
     }
 }

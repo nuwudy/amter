@@ -102,6 +102,16 @@
         </div>
     @endif
 
+    @if(auth()->check() && auth()->user()->hasActiveTrial())
+        @php $trialDaysLeft = auth()->user()->trialDaysRemaining(); @endphp
+        <div class="bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 text-white px-4 py-2 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-center gap-3 text-center">
+            <span>⏳ Free Trial: {{ $trialDaysLeft }} {{ \Illuminate\Support\Str::plural('day', $trialDaysLeft) }} remaining — Upgrade now to keep lifetime access</span>
+            <a href="{{ route('pricing') }}" class="inline-flex items-center px-3 py-1 rounded-full bg-white text-indigo-700 font-extrabold text-xs hover:bg-indigo-50 transition no-underline">
+                Upgrade Now →
+            </a>
+        </div>
+    @endif
+
     {{-- Full-Screen Distraction-Free Vertical Step Lesson Player --}}
     @include('filament.components.unit-chat-player', [
         'unit' => $unit,

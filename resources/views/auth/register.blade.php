@@ -272,6 +272,13 @@
             <div class="reg-card">
                 <div class="reg-card-accent"></div>
 
+                @if(session('grant_english_trial'))
+                    @php $trialDays = max(1, (int) config('services.promo.trial_days', 7)); @endphp
+                    <div style="margin-bottom: 1.15rem; padding: 0.9rem 1rem; border-radius: 1rem; background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); border: 1.5px solid #34d399; color: #065f46; font-size: 0.84rem; font-weight: 700; line-height: 1.45; text-align: center; box-shadow: 0 6px 18px -6px rgba(16, 185, 129, 0.28);">
+                        🎉 You've unlocked a <strong>{{ $trialDays }}-Day Free Full Access Trial</strong> to the English Course! Create your account below to start immediately.
+                    </div>
+                @endif
+
                 <!-- Header -->
                 <div style="text-align: center;">
                     <a href="{{ route('home') }}" style="display: inline-block; margin-bottom: 0.6rem;">

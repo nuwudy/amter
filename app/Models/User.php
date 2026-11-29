@@ -82,7 +82,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function courses(): BelongsToMany
     {
-        return $this->belongsToMany(Course::class)->withPivot(['starts_at', 'ends_at', 'payment_status'])->withTimestamps();
+        return $this->belongsToMany(Course::class)->withPivot(['starts_at', 'ends_at', 'expires_at', 'payment_status'])->withTimestamps();
     }
 
     public function milestones(): \Illuminate\Database\Eloquent\Relations\HasMany
@@ -228,7 +228,11 @@ class User extends Authenticatable implements FilamentUser
             return true;
         }
 
-        return $this->subscription_expires_at && $this->subscription_expires_at->isFuture();
+        if ($this->hasActiveCourseEnrollment()) {
+            return true;
+        }
+
+        return (bool) ($this->subscription_expires_at && $this->subscription_expires_at->isFuture());
     }
 
     public function isPaid(): bool
@@ -243,7 +247,208 @@ class User extends Authenticatable implements FilamentUser
 
     public function getMembershipTypeAttribute(): string
     {
-        if ($this->isAdmin()) return 'Admin';
+        if ($this->isAdmin()) {
+            return 'Admin';
+        }
+        if ($this->hasActiveTrial()) {
+            return 'Trial';
+        }
+        if ($this->hasExpiredTrial()) {
+            return 'Expired Trial';
+        }
         return $this->isPaid() ? 'Paid' : 'Registered';
+    }
+
+    public function englishEnrollment(): ?object
+    {
+        $englishCourse = Course::getEnglishCourse();
+
+        $query = DB::table('course_user')->where('user_id', $this->id);
+
+        if ($englishCourse) {
+            $match = (clone $query)->where('course_id', $englishCourse->id)->first();
+            if ($match) {
+                return $match;
+            }
+        }
+
+        return $query->orderByDesc('id')->first();
+    }
+
+    public function hasActiveCourseEnrollment(?Course $course = null): bool
+    {
+        $query = DB::table('course_user')->where('user_id', $this->id);
+
+        if ($course) {
+            $query->where('course_id', $course->id);
+        }
+
+        return $query->where(function ($q) {
+            $q->whereNull('expires_at')
+                ->orWhere('expires_at', '>', now());
+        })->exists();
+    }
+
+    public function hasLifetimeCourseAccess(?Course $course = null): bool
+    {
+        $query = DB::table('course_user')
+            ->where('user_id', $this->id)
+            ->whereNull('expires_at');
+
+        if ($course) {
+            $query->where('course_id', $course->id);
+        }
+
+        return $query->exists();
+    }
+
+    public function hasActiveTrial(): bool
+    {
+        if ($this->isAdmin() || $this->hasLifetimeCourseAccess()) {
+            return false;
+        }
+
+        if ($this->subscription_expires_at && $this->subscription_expires_at->isFuture()) {
+            return false;
+        }
+
+        return DB::table('course_user')
+            ->where('user_id', $this->id)
+            ->whereNotNull('expires_at')
+            ->where('expires_at', '>', now())
+            ->exists();
+    }
+
+    public function activeTrialExpiresAt(): ?\Carbon\Carbon
+    {
+        if (!$this->hasActiveTrial()) {
+            return null;
+        }
+
+        $expiresAt = DB::table('course_user')
+            ->where('user_id', $this->id)
+            ->whereNotNull('expires_at')
+            ->where('expires_at', '>', now())
+            ->orderByDesc('expires_at')
+            ->value('expires_at');
+
+        return $expiresAt ? \Carbon\Carbon::parse($expiresAt) : null;
+    }
+
+    public function trialDaysRemaining(): ?int
+    {
+        $expiresAt = $this->activeTrialExpiresAt();
+        if (!$expiresAt) {
+            return null;
+        }
+
+        return (int) max(1, ceil(now()->floatDiffInDays($expiresAt, false)));
+    }
+
+    public function hasExpiredTrial(): bool
+    {
+        if ($this->hasActiveSubscription()) {
+            return false;
+        }
+
+        return DB::table('course_user')
+            ->where('user_id', $this->id)
+            ->whereNotNull('expires_at')
+            ->where('expires_at', '<=', now())
+            ->exists();
+    }
+
+    public function grantEnglishTrial(?int $days = null): bool
+    {
+        $course = Course::getEnglishCourse();
+        if (!$course) {
+            return false;
+        }
+
+        if ($this->isAdmin() || $this->hasLifetimeCourseAccess($course) || ($this->subscription_expires_at && $this->subscription_expires_at->isFuture())) {
+            return false;
+        }
+
+        $trialDays = max(1, $days ?? (int) config('services.promo.trial_days', 7));
+        $expiresAt = now()->addDays($trialDays);
+
+        $existing = DB::table('course_user')
+            ->where('user_id', $this->id)
+            ->where('course_id', $course->id)
+            ->first();
+
+        if ($existing) {
+            $this->courses()->updateExistingPivot($course->id, [
+                'starts_at' => $existing->starts_at ?? now(),
+                'expires_at' => $expiresAt,
+                'payment_status' => 'trial',
+            ]);
+        } else {
+            $this->courses()->attach($course->id, [
+                'starts_at' => now(),
+                'expires_at' => $expiresAt,
+                'payment_status' => 'trial',
+            ]);
+        }
+
+        return true;
+    }
+
+    public function convertEnrollmentToPaid(?Course $course = null, ?\Carbon\Carbon $endsAt = null): void
+    {
+        $course = $course ?? Course::getEnglishCourse();
+
+        if (!$course) {
+            DB::table('course_user')
+                ->where('user_id', $this->id)
+                ->update([
+                    'expires_at' => null,
+                    'ends_at' => $endsAt,
+                    'payment_status' => 'paid',
+                    'updated_at' => now(),
+                ]);
+            return;
+        }
+
+        $exists = DB::table('course_user')
+            ->where('user_id', $this->id)
+            ->where('course_id', $course->id)
+            ->exists();
+
+        if ($exists) {
+            $this->courses()->updateExistingPivot($course->id, [
+                'expires_at' => null,
+                'ends_at' => $endsAt,
+                'payment_status' => 'paid',
+            ]);
+        } else {
+            $this->courses()->attach($course->id, [
+                'starts_at' => now(),
+                'ends_at' => $endsAt,
+                'expires_at' => null,
+                'payment_status' => 'paid',
+            ]);
+        }
+    }
+
+    public function getEnrollmentStatusLabelAttribute(): string
+    {
+        if ($this->isAdmin()) {
+            return 'Admin';
+        }
+
+        if ($this->hasLifetimeCourseAccess() || ($this->subscription_expires_at && $this->subscription_expires_at->isFuture())) {
+            return 'Paid / Lifetime';
+        }
+
+        if ($expiresAt = $this->activeTrialExpiresAt()) {
+            return 'Active Trial (expires ' . $expiresAt->format('M d, Y') . ')';
+        }
+
+        if ($this->hasExpiredTrial()) {
+            return 'Expired Trial';
+        }
+
+        return 'Registered';
     }
 }

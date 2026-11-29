@@ -252,5 +252,8 @@ class PaymentController extends Controller
         $user->plan_id = $plan->id;
         $user->subscription_expires_at = $newExpiry;
         $user->save();
+
+        // Convert any trial enrollment to permanent/paid access without creating duplicate rows
+        $user->convertEnrollmentToPaid(null, $newExpiry);
     }
 }

@@ -283,6 +283,15 @@ Route::get('/student/modules/{module}', [\App\Http\Controllers\LibraryController
 // Payment & Pricing Routes
 Route::get('/pricing', [PaymentController::class, 'index'])->name('pricing');
 Route::post('/payment/webhook', [PaymentController::class, 'webhook'])->name('payment.webhook');
+Route::get('/trial-expired', [\App\Http\Controllers\PromoController::class, 'trialExpired'])
+    ->middleware('auth')
+    ->name('trial.expired');
+
+$promoEnglishSlug = ltrim((string) config('services.promo.english_slug', 'vip-english'), '/');
+if ($promoEnglishSlug !== '') {
+    Route::get('/' . $promoEnglishSlug, [\App\Http\Controllers\PromoController::class, 'englishTrial'])
+        ->name('promo.english-trial');
+}
 
 Route::middleware(['auth'])->group(function () {
     Route::post('/payment/initiate/{plan}', [PaymentController::class, 'initiate'])->name('payment.initiate');

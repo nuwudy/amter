@@ -52,4 +52,9 @@ return [
         'service_account_json' => env('GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'),
     ],
 
+    'promo' => [
+        'english_slug' => env('PROMO_ENGLISH_SLUG', 'vip-english'),
+        'trial_days' => (int) env('PROMO_TRIAL_DAYS', 7),
+    ],
+
 ];

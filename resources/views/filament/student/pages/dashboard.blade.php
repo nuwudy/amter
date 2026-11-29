@@ -174,6 +174,31 @@
             }
         </style>
 
+        @if($user->hasActiveTrial())
+            @php $trialDaysLeft = $user->trialDaysRemaining(); @endphp
+            <div style="margin-bottom: 1.25rem; padding: 0.9rem 1.25rem; border-radius: 1.15rem; background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.16)); border: 1.5px solid rgba(56, 189, 248, 0.45); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+                <div style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.92rem; font-weight: 700;">
+                    <span>⏳</span>
+                    <span>Free Trial: <strong>{{ $trialDaysLeft }} {{ \Illuminate\Support\Str::plural('day', $trialDaysLeft) }} remaining</strong> — Upgrade now to keep lifetime access</span>
+                </div>
+                <a href="{{ route('pricing') }}"
+                   style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; border-radius: 9999px; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #ffffff; font-size: 0.82rem; font-weight: 800; text-decoration: none; white-space: nowrap;">
+                    Upgrade with Razorpay →
+                </a>
+            </div>
+        @elseif($user->hasExpiredTrial())
+            <div style="margin-bottom: 1.25rem; padding: 0.9rem 1.25rem; border-radius: 1.15rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(239, 68, 68, 0.14)); border: 1.5px solid rgba(251, 191, 36, 0.5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+                <div style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.92rem; font-weight: 700;">
+                    <span>🔒</span>
+                    <span>Your Free Trial has ended — Upgrade to unlock all English lessons and keep your progress.</span>
+                </div>
+                <a href="{{ route('trial.expired') }}"
+                   style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; border-radius: 9999px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #ffffff; font-size: 0.82rem; font-weight: 800; text-decoration: none; white-space: nowrap;">
+                    Pay with Razorpay to Continue →
+                </a>
+            </div>
+        @endif
+
         {{-- Milestone Celebration Modal --}}
         @if(session('milestone_awarded'))
             @php $achievement = (object) session('milestone_awarded'); @endphp
