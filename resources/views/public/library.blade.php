@@ -362,6 +362,19 @@
                 </div>
             </div>
 
+            @guest
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 0.9rem;">
+                    <a href="{{ route('login') }}" style="display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem 0.9rem; border-radius: 0.95rem; background: #131c2e; border: 1px solid rgba(56,189,248,0.35); color: #ffffff; font-size: 0.82rem; font-weight: 800; text-decoration: none;">
+                        <span>🔑</span>
+                        <span>Login</span>
+                    </a>
+                    <a href="{{ route('register') }}" style="display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem 0.9rem; border-radius: 0.95rem; background: linear-gradient(135deg, #f97316 0%, #ec4899 100%); color: #ffffff; font-size: 0.82rem; font-weight: 800; text-decoration: none; box-shadow: 0 6px 16px -6px rgba(236, 72, 153, 0.45);">
+                        <span>🚀</span>
+                        <span>Register Free</span>
+                    </a>
+                </div>
+            @endguest
+
             {{-- Compact Filter Pills (All vs Free only — no module clutter) --}}
             <div class="amter-lib-pills" style="margin-bottom: 0.9rem;">
                 <button type="button" @click="selectedCategory = 'all'"

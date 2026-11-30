@@ -1,13 +1,11 @@
 @extends('layouts.public', ['nav_theme' => 'dark'])
 @section('title', 'Your Play Area | Amter Spoken English')
-@section('meta_description', 'Jump into your Amter Spoken English Play Area: Classes, Review, Plans, Points, and Storybook practice.')
+@section('meta_description', 'Jump into your Amter Spoken English Play Area: Classes, Reviews, Plans, Points, Login, and Register Free.')
 
 @section('content')
 @php
     $heroSession = $heroSession ?? null;
     $resumeUrl = $heroSession?->target_url ?? route('public.library');
-    $storySession = ($sessions ?? collect())->first(fn($s) => str_contains(strtolower($s->title ?? ''), 'water') || str_contains(strtolower($s->title ?? ''), 'story'));
-    $storyUrl = $storySession?->target_url ?? route('public.library');
 @endphp
 
 <div style="min-height: 100vh; background: radial-gradient(circle at 20% 0%, rgba(0,194,232,0.16) 0%, transparent 45%), radial-gradient(circle at 80% 10%, rgba(99,102,241,0.16) 0%, transparent 45%), linear-gradient(180deg, #0f172a 0%, #090d16 100%); padding: 6rem 1rem 4rem 1rem; color: #f8fafc;">
@@ -89,24 +87,24 @@
                 </div>
             </a>
 
-            {{-- 5. Storybook --}}
-            <a href="{{ $storyUrl }}" style="background: #131c2e; border: 1px solid rgba(245,158,11,0.28); border-radius: 1.4rem; padding: 1.25rem; text-decoration: none; color: #ffffff; display: flex; flex-direction: column; gap: 0.65rem;">
-                <div style="width: 48px; height: 48px; border-radius: 1rem; background: rgba(245,158,11,0.16); color: #fbbf24; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
-                    📖
+            {{-- 5. Login --}}
+            <a href="{{ route('login') }}" style="background: #131c2e; border: 1px solid rgba(56,189,248,0.32); border-radius: 1.4rem; padding: 1.25rem; text-decoration: none; color: #ffffff; display: flex; flex-direction: column; gap: 0.65rem;">
+                <div style="width: 48px; height: 48px; border-radius: 1rem; background: rgba(56,189,248,0.16); color: #38bdf8; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                    🔑
                 </div>
                 <div>
-                    <div style="font-size: 1.05rem; font-weight: 900;">Storybook</div>
-                    <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.15rem;">Read &amp; speak stories</div>
+                    <div style="font-size: 1.05rem; font-weight: 900;">Login</div>
+                    <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.15rem;">Sign in to your account</div>
                 </div>
             </a>
 
             {{-- 6. Register Free --}}
-            <a href="{{ route('register') }}" style="background: #131c2e; border: 1px solid rgba(255,255,255,0.14); border-radius: 1.4rem; padding: 1.25rem; text-decoration: none; color: #ffffff; display: flex; flex-direction: column; gap: 0.65rem;">
-                <div style="width: 48px; height: 48px; border-radius: 1rem; background: rgba(255,255,255,0.1); color: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+            <a href="{{ route('register') }}" style="background: #131c2e; border: 1px solid rgba(249,115,22,0.35); border-radius: 1.4rem; padding: 1.25rem; text-decoration: none; color: #ffffff; display: flex; flex-direction: column; gap: 0.65rem;">
+                <div style="width: 48px; height: 48px; border-radius: 1rem; background: rgba(249,115,22,0.16); color: #fb923c; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
                     🚀
                 </div>
                 <div>
-                    <div style="font-size: 1.05rem; font-weight: 900;">Free Account</div>
+                    <div style="font-size: 1.05rem; font-weight: 900;">Register Free</div>
                     <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.15rem;">Save progress &amp; XP</div>
                 </div>
             </a>
