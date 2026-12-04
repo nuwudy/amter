@@ -18,20 +18,30 @@ class LibraryController extends Controller
         return view('student.library', compact('sessions'));
     }
     
-    public function show($id)
+    public function show(Request $request, $id)
     {
         try {
             // Manual lookup using ID
             $module = \App\Models\Module::find($id);
+            if (!$module) {
+                abort(404);
+            }
 
-            // Fetch all sessions (client-side pagination will handle UI)
-            $sessions = $module->courseSessions()
+            $selectedSessionId = $request->query('session');
+
+            // Fetch requested session (if clicked from Library) or all visible sessions in module
+            $sessionsQuery = $module->courseSessions()
                 ->where('is_hidden', false)
                 ->with(['units' => function($query) {
                     $query->where('is_published', true)->orderBy('sort_order');
                 }])
-                ->orderBy('sort_order')
-                ->get();
+                ->orderBy('sort_order');
+
+            if ($selectedSessionId) {
+                $sessionsQuery->where('id', (int) $selectedSessionId);
+            }
+
+            $sessions = $sessionsQuery->get();
 
             // Render inside try/catch to capture view errors
             if (view()->exists('student.modules.show')) {

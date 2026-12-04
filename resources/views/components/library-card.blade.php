@@ -71,7 +71,7 @@
                 </div>
             @else
                 @if($record->module)
-                    <a href="{{ route('student.modules.show', $record->module) }}" 
+                    <a href="{{ route('student.modules.show', ['module' => $record->module, 'session' => $record->id]) }}" 
                         class="inline-block w-full py-2.5 bg-blue-600 text-white text-center rounded-xl text-xs font-bold uppercase tracking-widest shadow-lg shadow-blue-200 hover:bg-blue-700 hover:shadow-blue-300 transition-all transform active:scale-95"
                         style="display: inline-block; width: 100%; padding: 0.625rem 0; background-color: #2563eb; color: white; text-align: center; border-radius: 0.75rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none; box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.5);">
                         Start Learning
