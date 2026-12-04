@@ -709,89 +709,112 @@
                 :data-step-index="idx"
                 class="amter-vp-slide h-full w-full flex flex-col items-center justify-center overflow-hidden"
             >
-                <div class="amter-vp-inner-scroll w-full max-w-xl mx-auto max-h-full overflow-y-auto px-5 py-4 flex flex-col items-center justify-center">
+                <div
+                    class="amter-vp-inner-scroll w-full max-w-xl mx-auto max-h-full overflow-y-auto flex flex-col items-center justify-center"
+                    :class="(step.type === 'video' || step.type === 'external_video') ? 'p-0 sm:px-5 sm:py-4 h-full' : 'px-5 py-4'"
+                >
 
-                    {{-- ==================== 1. VIDEO STEP ==================== --}}
+                    {{-- ==================== 1. VIDEO STEP (9:16 Full-Screen Mobile) ==================== --}}
                     <template x-if="step.type === 'video'">
-                        <div class="w-full flex flex-col items-center gap-3.5">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 text-sky-700 text-[11px] font-extrabold tracking-widest uppercase">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                                Watch &amp; Listen
-                            </span>
-
-                            <p
-                                x-show="step.instructions"
-                                class="text-sm text-slate-600 text-center font-medium leading-relaxed m-0"
-                                x-text="step.instructions"
-                            ></p>
-
-                            <div class="w-full rounded-2xl overflow-hidden bg-slate-950 shadow-xl border border-slate-200/80">
+                        <div class="w-full h-full flex flex-col items-center justify-center">
+                            <div class="relative w-full h-full sm:h-auto sm:max-w-[380px] sm:aspect-[9/16] sm:max-h-[82dvh] sm:rounded-3xl overflow-hidden bg-black shadow-2xl">
                                 <video
                                     :src="step.mediaUrl"
                                     :data-step-video="idx"
                                     playsinline
-                                    controls
+                                    @click="toggleStepVideo(idx, step.keyId)"
                                     @loadedmetadata="captureNativeDuration($event)"
                                     @timeupdate="handleVideoTimeUpdate($event, step.keyId)"
                                     @play="videoPlayingMap[step.keyId] = true"
                                     @pause="videoPlayingMap[step.keyId] = false"
-                                    class="w-full max-h-[44dvh] object-contain bg-black block"
+                                    class="w-full h-full object-cover object-center bg-black block cursor-pointer"
                                 ></video>
-                                <div class="px-3.5 py-2.5 bg-slate-900 flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-2">
-                                        <button
-                                            type="button"
-                                            @click="toggleStepVideo(idx, step.keyId)"
-                                            class="px-3 py-1.5 rounded-full text-xs font-bold transition-colors border-0 cursor-pointer"
-                                            :class="videoPlayingMap[step.keyId] ? 'bg-amber-400 text-slate-950' : 'bg-white/15 text-white hover:bg-white/25'"
-                                            x-text="videoPlayingMap[step.keyId] ? 'Pause' : 'Play'"
-                                        ></button>
-                                        <button
-                                            type="button"
-                                            @click="toggleVideoSlow(idx)"
-                                            class="px-3 py-1.5 rounded-full text-xs font-bold transition-colors border-0 cursor-pointer"
-                                            :class="slowSpeed ? 'bg-cyan-500 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'"
-                                        >0.75x</button>
-                                        <button
-                                            type="button"
-                                            @click="loopVideo = !loopVideo"
-                                            class="px-3 py-1.5 rounded-full text-xs font-bold transition-colors border-0 cursor-pointer"
-                                            :class="loopVideo ? 'bg-indigo-500 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'"
-                                        >Loop</button>
+
+                                {{-- Top Badge + Instructions Overlay --}}
+                                <div class="pointer-events-none absolute inset-x-0 top-0 p-3.5 bg-gradient-to-b from-black/70 via-black/30 to-transparent flex flex-col items-center gap-1.5">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-sky-300 text-[11px] font-extrabold tracking-widest uppercase border border-white/15">
+                                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                                        Watch &amp; Listen
+                                    </span>
+                                    <p
+                                        x-show="step.instructions"
+                                        class="text-xs sm:text-sm text-white/90 text-center font-medium leading-snug m-0 drop-shadow"
+                                        x-text="step.instructions"
+                                    ></p>
+                                </div>
+
+                                {{-- Center Play Button when Paused --}}
+                                <button
+                                    type="button"
+                                    x-show="!videoPlayingMap[step.keyId]"
+                                    @click="toggleStepVideo(idx, step.keyId)"
+                                    class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-black/55 backdrop-blur-md text-white border border-white/30 flex items-center justify-center shadow-2xl cursor-pointer hover:scale-105 transition-transform"
+                                    aria-label="Play video"
+                                >
+                                    <svg class="w-7 h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                                </button>
+
+                                {{-- Bottom Transcript + Controls Overlay --}}
+                                <div class="absolute inset-x-0 bottom-0 pt-10 pb-3.5 px-3.5 bg-gradient-to-t from-black/90 via-black/60 to-transparent flex flex-col gap-2.5">
+                                    <p
+                                        x-show="step.transcript"
+                                        class="text-base sm:text-lg font-extrabold text-white text-center leading-snug m-0 drop-shadow"
+                                        x-text="step.transcript"
+                                    ></p>
+
+                                    <div
+                                        x-show="step.introHtml"
+                                        class="amter-richtext-body w-full px-3.5 py-2.5 rounded-xl bg-black/55 backdrop-blur-md border border-white/15 text-xs sm:text-sm text-white/95 leading-relaxed max-h-28 overflow-y-auto"
+                                        x-html="step.introHtml"
+                                    ></div>
+
+                                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                                        <div class="flex items-center gap-2">
+                                            <button
+                                                type="button"
+                                                @click="toggleStepVideo(idx, step.keyId)"
+                                                class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors border-0 cursor-pointer"
+                                                :class="videoPlayingMap[step.keyId] ? 'bg-amber-400 text-slate-950' : 'bg-white/20 backdrop-blur text-white hover:bg-white/30'"
+                                                x-text="videoPlayingMap[step.keyId] ? 'Pause' : 'Play'"
+                                            ></button>
+                                            <button
+                                                type="button"
+                                                @click="toggleVideoSlow(idx)"
+                                                class="px-3 py-1.5 rounded-full text-xs font-bold transition-colors border-0 cursor-pointer"
+                                                :class="slowSpeed ? 'bg-cyan-500 text-white' : 'bg-white/15 backdrop-blur text-slate-100 hover:bg-white/25'"
+                                            >0.75x</button>
+                                            <button
+                                                type="button"
+                                                @click="loopVideo = !loopVideo"
+                                                class="px-3 py-1.5 rounded-full text-xs font-bold transition-colors border-0 cursor-pointer"
+                                                :class="loopVideo ? 'bg-indigo-500 text-white' : 'bg-white/15 backdrop-blur text-slate-100 hover:bg-white/25'"
+                                            >Loop</button>
+                                        </div>
+                                        <span class="text-[11px] font-semibold text-white/75 truncate" x-text="step.title || 'Video'"></span>
                                     </div>
-                                    <span class="text-[11px] font-semibold text-slate-400 truncate" x-text="step.title || 'Native Clip'"></span>
                                 </div>
                             </div>
-
-                            <p
-                                x-show="step.transcript"
-                                class="text-base sm:text-lg font-extrabold text-slate-900 text-center leading-snug m-0 px-2"
-                                x-text="step.transcript"
-                            ></p>
-
-                            <div
-                                x-show="step.introHtml"
-                                class="amter-richtext-body w-full px-4 py-3 rounded-2xl bg-white border border-slate-200/80 shadow-sm text-sm text-slate-700 leading-relaxed"
-                                x-html="step.introHtml"
-                            ></div>
                         </div>
                     </template>
 
-                    {{-- ==================== 1b. EXTERNAL VIDEO (BUNNY) STEP ==================== --}}
+                    {{-- ==================== 1b. EXTERNAL VIDEO (BUNNY 9:16) STEP ==================== --}}
                     <template x-if="step.type === 'external_video'">
-                        <div class="w-full flex flex-col items-center gap-3.5">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 text-sky-700 text-[11px] font-extrabold tracking-widest uppercase">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                                Video Lesson
-                            </span>
-                            <div class="w-full rounded-2xl overflow-hidden bg-black shadow-xl aspect-video border border-slate-200">
+                        <div class="w-full h-full flex flex-col items-center justify-center">
+                            <div class="relative w-full h-full sm:h-auto sm:max-w-[380px] sm:aspect-[9/16] sm:max-h-[82dvh] sm:rounded-3xl overflow-hidden bg-black shadow-2xl">
                                 <iframe
                                     :src="`https://iframe.mediadelivery.net/embed/569307/${step.mediaUrl}?autoplay=false`"
                                     loading="lazy"
-                                    class="w-full h-full border-0"
+                                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-full border-0"
+                                    style="width: 316.05%; max-width: none;"
                                     allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;"
                                     allowfullscreen="true"
                                 ></iframe>
+                                <div class="pointer-events-none absolute inset-x-0 top-0 p-3.5 bg-gradient-to-b from-black/60 to-transparent flex justify-center">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-sky-300 text-[11px] font-extrabold tracking-widest uppercase border border-white/15">
+                                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                                        Video Lesson
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </template>
