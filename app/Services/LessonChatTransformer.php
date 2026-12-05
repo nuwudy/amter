@@ -102,6 +102,17 @@ class LessonChatTransformer
                     }
                     break;
 
+                case 'code':
+                    $html = (string) ($data['code'] ?? $data['html'] ?? '');
+                    if (trim($html) !== '') {
+                        $pushTurn('tutor', 'text', [
+                            'html' => $html,
+                            'alignment' => 'left',
+                            'text_color' => 'default',
+                        ], $title);
+                    }
+                    break;
+
                 case 'text_to_speech':
                     $text = trim((string) ($data['text'] ?? $data['body'] ?? ''));
                     if ($text !== '') {
@@ -342,6 +353,18 @@ class LessonChatTransformer
                     } elseif (!isset($seenImageUrls[$imageUrl])) {
                         $seenImageUrls[$imageUrl] = true;
                         $pendingImageUrl = $imageUrl;
+                    }
+                    continue;
+                }
+
+                if ($type === 'code') {
+                    $html = trim((string) ($data['code'] ?? $data['html'] ?? ''));
+                    if ($html !== '') {
+                        $pushTurn('tutor', 'text', [
+                            'html' => $html,
+                            'alignment' => 'left',
+                            'text_color' => 'default',
+                        ], $title);
                     }
                     continue;
                 }
