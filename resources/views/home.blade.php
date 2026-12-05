@@ -35,7 +35,7 @@
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            padding: env(safe-area-inset-top, 1.25rem) 1.5rem calc(env(safe-area-inset-bottom, 1.5rem) + 2rem);
+            padding: calc(env(safe-area-inset-top, 0px) + 1.25rem) 1.5rem calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
         }
         .amter-home-video {
             position: absolute;
