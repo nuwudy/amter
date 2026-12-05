@@ -516,6 +516,19 @@
         padding-left: 1.25rem;
         margin: 0.5rem 0;
     }
+    .amter-video-richtext,
+    .amter-video-richtext * {
+        color: #f8fafc !important;
+    }
+    .amter-video-bottom-overlay {
+        padding: 2.5rem 0.9rem calc(env(safe-area-inset-bottom, 0px) + 4.25rem) 0.9rem;
+        background: linear-gradient(180deg, rgba(9, 13, 22, 0) 0%, rgba(9, 13, 22, 0.78) 34%, rgba(9, 13, 22, 0.96) 100%);
+    }
+    @media (min-width: 640px) {
+        .amter-video-bottom-overlay {
+            padding: 2.5rem 0.9rem 1rem 0.9rem;
+        }
+    }
 
     /* Ensure SVG icon sizes work even in Filament Admin where frontend Tailwind utilities aren't compiled */
     .amter-vp-shell svg { flex-shrink: 0; }
@@ -761,16 +774,18 @@
                                 </button>
 
                                 {{-- Bottom Transcript + Controls Overlay --}}
-                                <div class="absolute inset-x-0 bottom-0 pt-10 pb-3.5 px-3.5 bg-gradient-to-t from-black/90 via-black/60 to-transparent flex flex-col gap-2.5">
+                                <div class="amter-video-bottom-overlay absolute inset-x-0 bottom-0 flex flex-col gap-2.5">
                                     <p
                                         x-show="step.transcript"
-                                        class="text-base sm:text-lg font-extrabold text-white text-center leading-snug m-0 drop-shadow"
+                                        style="color: #ffffff;"
+                                        class="text-base sm:text-lg font-extrabold text-center leading-snug m-0 drop-shadow"
                                         x-text="step.transcript"
                                     ></p>
 
                                     <div
                                         x-show="step.introHtml"
-                                        class="amter-richtext-body w-full px-3.5 py-2.5 rounded-xl bg-black/55 backdrop-blur-md border border-white/15 text-xs sm:text-sm text-white/95 leading-relaxed max-h-28 overflow-y-auto"
+                                        style="background: rgba(15, 23, 42, 0.88); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(10px);"
+                                        class="amter-richtext-body amter-video-richtext w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm leading-relaxed max-h-36 overflow-y-auto shadow-lg"
                                         x-html="step.introHtml"
                                     ></div>
 
