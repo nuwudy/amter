@@ -427,6 +427,24 @@
         display: none;
     }
 
+    @media (min-width: 768px) {
+        .amter-vp-scroller {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+        }
+        .amter-vp-scroller::-webkit-scrollbar {
+            display: block;
+            width: 8px;
+        }
+        .amter-vp-scroller::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.45);
+            border-radius: 9999px;
+        }
+        .amter-vp-scroller::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.7);
+        }
+    }
+
     .amter-vp-slide {
         scroll-snap-align: start;
         scroll-snap-stop: always;
@@ -1840,6 +1858,8 @@ function amterStepPlayer(config) {
 
         touchStartY: null,
         _navigatingPrev: false,
+        _pendingIndex: null,
+        _snapTimer: null,
 
         openQuickEdit() {
             const step = this.steps[this.currentIndex];
@@ -1971,6 +1991,7 @@ function amterStepPlayer(config) {
 
         goToStep(idx) {
             const target = Math.max(0, Math.min(idx, this.steps.length - 1));
+            this._pendingIndex = target;
             this.scrollToStep(target, 'smooth');
         },
 
@@ -1978,23 +1999,37 @@ function amterStepPlayer(config) {
             const scroller = this.$refs.scroller;
             if (!scroller) return;
             const top = idx * scroller.clientHeight;
+            if (behavior === 'smooth') {
+                scroller.style.scrollSnapType = 'none';
+                clearTimeout(this._snapTimer);
+                this._snapTimer = setTimeout(() => {
+                    scroller.style.scrollSnapType = '';
+                    this._pendingIndex = null;
+                }, 420);
+            } else {
+                this._pendingIndex = null;
+            }
             scroller.scrollTo({ top, behavior });
         },
 
         handleKeydown(event) {
             const tag = (event.target?.tagName || '').toLowerCase();
-            if (tag === 'input' || tag === 'textarea' || event.target?.isContentEditable) {
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || event.target?.isContentEditable) {
                 return;
             }
-            if (event.key === 'ArrowDown' || event.key === 'PageDown') {
+            const baseIndex = this._pendingIndex !== null ? this._pendingIndex : this.currentIndex;
+            if (event.key === 'ArrowDown' || event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey)) {
+                if (event.key === ' ' && tag === 'button') {
+                    return;
+                }
                 event.preventDefault();
-                this.goToStep(this.currentIndex + 1);
-            } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+                this.goToStep(baseIndex + 1);
+            } else if (event.key === 'ArrowUp' || event.key === 'PageUp' || (event.key === ' ' && event.shiftKey)) {
                 event.preventDefault();
-                if (this.currentIndex === 0 && this.prevGroupUrl) {
+                if (baseIndex === 0 && this.prevGroupUrl) {
                     this.goToPrevUnit();
                 } else {
-                    this.goToStep(this.currentIndex - 1);
+                    this.goToStep(baseIndex - 1);
                 }
             } else if (event.key === 'Escape' && this.menuOpen) {
                 this.menuOpen = false;
