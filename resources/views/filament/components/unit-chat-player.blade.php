@@ -903,58 +903,105 @@
                                 </button>
                             </div>
 
-                            {{-- Google-style Free SVG Lip-Movement Guide --}}
+                            {{-- Realistic Glossy SVG Lip-Movement Guide (Zero Extra Network Load) --}}
                             <div
-                                class="mt-4 w-[108px] h-[94px] rounded-2xl bg-[#E8F0FE] border border-[#BFDBFE] shadow-sm flex items-center justify-center overflow-hidden transition-transform"
-                                :class="playingStepKey === step.keyId ? 'scale-[1.03] ring-2 ring-cyan-500/30' : ''"
+                                class="mt-4 w-[136px] h-[86px] flex items-center justify-center transition-transform duration-150"
+                                :class="playingStepKey === step.keyId ? 'scale-[1.06]' : ''"
                                 aria-hidden="true"
                             >
-                                <svg viewBox="0 0 120 105" class="w-full h-full" style="width:100%;height:100%;" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    {{-- Chin / Jawline --}}
-                                    <path d="M12 68C26 90 44 98 60 98C76 98 94 90 108 68" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
-                                    {{-- Nose tip --}}
-                                    <path d="M51 20C54 27 57 29 60 29C63 29 66 27 69 20" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round"/>
-                                    {{-- Chin dimple --}}
-                                    <path d="M53 76C57 74 63 74 67 76" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
+                                <svg viewBox="0 0 140 90" class="w-full h-full drop-shadow-[0_6px_12px_rgba(190,18,60,0.18)]" style="width:100%;height:100%;" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="amterLipUpper" x1="70" y1="20" x2="70" y2="50" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FB7185"/>
+                                            <stop offset="55%" stop-color="#E11D48"/>
+                                            <stop offset="100%" stop-color="#BE123C"/>
+                                        </linearGradient>
+                                        <linearGradient id="amterLipLower" x1="70" y1="42" x2="70" y2="78" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#E11D48"/>
+                                            <stop offset="45%" stop-color="#F43F5E"/>
+                                            <stop offset="100%" stop-color="#FDA4AF"/>
+                                        </linearGradient>
+                                        <radialGradient id="amterMouthCavity" cx="50%" cy="45%" r="60%">
+                                            <stop offset="0%" stop-color="#450A0A"/>
+                                            <stop offset="100%" stop-color="#1C0406"/>
+                                        </radialGradient>
+                                        <linearGradient id="amterTongue" x1="70" y1="50" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FB7185"/>
+                                            <stop offset="100%" stop-color="#E11D48"/>
+                                        </linearGradient>
+                                    </defs>
 
                                     <g x-data="{ get v() { return playingStepKey === step.keyId ? activeViseme : 'rest'; } }">
                                         {{-- Rest / Closed --}}
                                         <g x-show="v === 'rest' || v === 'closed'">
-                                            <path d="M34 52C44 45 53 45 60 47C67 45 76 45 86 52C76 58 67 59 60 59C53 59 44 58 34 52Z" fill="#BFDBFE" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round"/>
-                                            <path d="M32 52H88" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+                                            {{-- Upper lip --}}
+                                            <path d="M18 45C32 34 48 27 60 31C65 33 68 35 70 35C72 35 75 33 80 31C92 27 108 34 122 45C105 48 86 47 70 46C54 47 35 48 18 45Z" fill="url(#amterLipUpper)" stroke="#9F1239" stroke-width="1.2" stroke-linejoin="round"/>
+                                            {{-- Lower lip --}}
+                                            <path d="M18 45C35 47 54 46 70 46C86 46 105 47 122 45C108 61 90 66 70 66C50 66 32 61 18 45Z" fill="url(#amterLipLower)" stroke="#9F1239" stroke-width="1.2" stroke-linejoin="round"/>
+                                            {{-- Lip line --}}
+                                            <path d="M20 45C42 47 58 46 70 46C82 46 98 47 120 45" stroke="#881337" stroke-width="1.6" stroke-linecap="round"/>
+                                            {{-- Glossy highlight --}}
+                                            <ellipse cx="70" cy="57" rx="18" ry="3" fill="#FFFFFF" opacity="0.45"/>
+                                            <ellipse cx="56" cy="36" rx="6" ry="1.4" fill="#FFFFFF" opacity="0.28"/>
                                         </g>
 
                                         {{-- F / V (upper teeth on lower lip) --}}
                                         <g x-show="v === 'fv'">
-                                            <path d="M35 50C45 45 54 45 60 47C66 45 75 45 85 50C76 57 67 58 60 58C53 58 44 57 35 50Z" fill="#BFDBFE" stroke="#2563EB" stroke-width="2.2"/>
-                                            <path d="M40 50H80L77 54H43L40 50Z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.2"/>
+                                            <path d="M22 44C36 33 50 28 60 31C65 33 68 34 70 34C72 34 75 33 80 31C90 28 104 33 118 44C102 47 86 47 70 47C54 47 38 47 22 44Z" fill="#450A0A"/>
+                                            {{-- Upper teeth --}}
+                                            <path d="M36 40H104L100 48C90 49 50 49 40 48L36 40Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+                                            {{-- Upper lip --}}
+                                            <path d="M20 42C34 31 49 26 60 30C65 32 68 33 70 33C72 33 75 32 80 30C91 26 106 31 120 42C105 42 88 40 70 40C52 40 35 42 20 42Z" fill="url(#amterLipUpper)" stroke="#9F1239" stroke-width="1.2"/>
+                                            {{-- Lower lip --}}
+                                            <path d="M20 44C38 48 54 48 70 48C86 48 102 48 120 44C106 62 90 66 70 66C50 66 34 62 20 44Z" fill="url(#amterLipLower)" stroke="#9F1239" stroke-width="1.2"/>
+                                            <ellipse cx="70" cy="58" rx="16" ry="2.8" fill="#FFFFFF" opacity="0.45"/>
                                         </g>
 
                                         {{-- Wide (E / I / Y) --}}
                                         <g x-show="v === 'wide'">
-                                            <path d="M30 51C42 42 52 43 60 45C68 43 78 42 90 51C79 62 69 63 60 63C51 63 41 62 30 51Z" fill="#1E293B" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round"/>
-                                            <path d="M36 49H84L80 53H40L36 49Z" fill="#FFFFFF"/>
-                                            <path d="M44 60C52 57 68 57 76 60" stroke="#F472B6" stroke-width="3.2" stroke-linecap="round"/>
+                                            <path d="M16 44C34 34 50 31 70 33C90 31 106 34 124 44C108 58 90 61 70 61C50 61 32 58 16 44Z" fill="url(#amterMouthCavity)"/>
+                                            {{-- Upper & lower teeth --}}
+                                            <path d="M28 38H112L107 45H33L28 38Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.7"/>
+                                            <path d="M38 51H102L98 55H42L38 51Z" fill="#F8FAFC"/>
+                                            <path d="M46 53C58 49 82 49 94 53C86 57 54 57 46 53Z" fill="url(#amterTongue)"/>
+                                            {{-- Upper lip --}}
+                                            <path d="M14 44C30 31 48 25 60 29C65 31 68 32 70 32C72 32 75 31 80 29C92 25 110 31 126 44C108 39 89 38 70 38C51 38 32 39 14 44Z" fill="url(#amterLipUpper)" stroke="#9F1239" stroke-width="1.2"/>
+                                            {{-- Lower lip --}}
+                                            <path d="M14 44C32 52 50 55 70 55C90 55 108 52 126 44C110 64 90 69 70 69C50 69 30 64 14 44Z" fill="url(#amterLipLower)" stroke="#9F1239" stroke-width="1.2"/>
+                                            <ellipse cx="70" cy="62" rx="18" ry="2.6" fill="#FFFFFF" opacity="0.45"/>
                                         </g>
 
                                         {{-- Open (A / AH) --}}
                                         <g x-show="v === 'open'">
-                                            <path d="M35 49C45 41 53 42 60 44C67 42 75 41 85 49C83 66 72 70 60 70C48 70 37 66 35 49Z" fill="#1E293B" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round"/>
-                                            <path d="M41 47H79L76 52H44L41 47Z" fill="#FFFFFF"/>
-                                            <ellipse cx="60" cy="64" rx="13" ry="4.5" fill="#F472B6"/>
+                                            <path d="M24 42C38 32 52 30 70 32C88 30 102 32 116 42C112 62 94 70 70 70C46 70 28 62 24 42Z" fill="url(#amterMouthCavity)"/>
+                                            {{-- Upper teeth --}}
+                                            <path d="M36 35H104L100 43C88 45 52 45 40 43L36 35Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.7"/>
+                                            {{-- Tongue --}}
+                                            <path d="M42 61C52 51 88 51 98 61C88 67 52 67 42 61Z" fill="url(#amterTongue)"/>
+                                            {{-- Upper lip --}}
+                                            <path d="M22 42C36 28 50 22 60 26C65 28 68 30 70 30C72 30 75 28 80 26C90 22 104 28 118 42C102 36 86 35 70 35C54 35 38 36 22 42Z" fill="url(#amterLipUpper)" stroke="#9F1239" stroke-width="1.2"/>
+                                            {{-- Lower lip --}}
+                                            <path d="M22 42C34 59 50 65 70 65C90 65 106 59 118 42C110 69 92 78 70 78C48 78 30 69 22 42Z" fill="url(#amterLipLower)" stroke="#9F1239" stroke-width="1.2"/>
+                                            <ellipse cx="70" cy="71" rx="16" ry="2.8" fill="#FFFFFF" opacity="0.45"/>
                                         </g>
 
                                         {{-- Round (O / OO / W) --}}
                                         <g x-show="v === 'round'">
-                                            <ellipse cx="60" cy="54" rx="14" ry="12" fill="#1E293B" stroke="#2563EB" stroke-width="2.8"/>
-                                            <ellipse cx="60" cy="61" rx="7" ry="3" fill="#F472B6"/>
+                                            <ellipse cx="70" cy="48" rx="22" ry="20" fill="url(#amterLipLower)" stroke="#9F1239" stroke-width="1.3"/>
+                                            <path d="M48 45C52 33 61 28 70 30C79 28 88 33 92 45C84 42 77 41 70 41C63 41 56 42 48 45Z" fill="url(#amterLipUpper)"/>
+                                            <ellipse cx="70" cy="48" rx="12" ry="11" fill="url(#amterMouthCavity)"/>
+                                            <ellipse cx="70" cy="54" rx="7" ry="3.5" fill="url(#amterTongue)"/>
+                                            <ellipse cx="70" cy="63" rx="9" ry="2.2" fill="#FFFFFF" opacity="0.45"/>
                                         </g>
 
                                         {{-- Dental / Mid (D / T / L / N / S / K) --}}
                                         <g x-show="v === 'dental'">
-                                            <path d="M34 51C44 43 53 44 60 46C67 44 76 43 86 51C79 61 70 63 60 63C50 63 41 61 34 51Z" fill="#1E293B" stroke="#2563EB" stroke-width="2.4" stroke-linejoin="round"/>
-                                            <path d="M40 49H80L77 53H43L40 49Z" fill="#FFFFFF"/>
-                                            <path d="M46 58C54 55 66 55 74 58" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+                                            <path d="M22 43C36 33 52 31 70 33C88 31 104 33 118 43C108 58 92 62 70 62C48 62 32 58 22 43Z" fill="url(#amterMouthCavity)"/>
+                                            <path d="M35 37H105L101 44H39L35 37Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.7"/>
+                                            <path d="M44 54C56 47 84 47 96 54C86 59 54 59 44 54Z" fill="url(#amterTongue)"/>
+                                            <path d="M20 43C34 30 49 24 60 28C65 30 68 32 70 32C72 32 75 30 80 28C91 24 106 30 120 43C104 38 87 37 70 37C53 37 36 38 20 43Z" fill="url(#amterLipUpper)" stroke="#9F1239" stroke-width="1.2"/>
+                                            <path d="M20 43C34 55 52 59 70 59C88 59 106 55 120 43C108 65 90 71 70 71C50 71 32 65 20 43Z" fill="url(#amterLipLower)" stroke="#9F1239" stroke-width="1.2"/>
+                                            <ellipse cx="70" cy="64" rx="16" ry="2.6" fill="#FFFFFF" opacity="0.45"/>
                                         </g>
                                     </g>
                                 </svg>
