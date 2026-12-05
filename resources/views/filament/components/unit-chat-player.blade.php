@@ -555,18 +555,6 @@
                 <span class="text-xs sm:text-[13px] font-extrabold tracking-wide">Dashboard</span>
             </a>
 
-            @if($prevGroupUrl)
-                <a
-                    href="{{ $prevGroupUrl }}"
-                    @click="stopAllMedia()"
-                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200/90 shadow-sm hover:bg-slate-100 active:scale-95 transition-all shrink-0 no-underline text-xs font-bold"
-                    title="Previous Video Lesson"
-                >
-                    <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    <span>Prev</span>
-                </a>
-            @endif
-
             {{-- Center: Slim Unit Title, Step Counter & Progress Bar --}}
             <div class="flex-1 min-w-0 flex flex-col">
                 <div class="flex items-center justify-between gap-2">
@@ -1728,62 +1716,6 @@
             </div>
         </div>
     @endif
-
-    {{-- Floating Left-Side Reels Navigation Rail (↑ / ↓) --}}
-    <div
-        x-show="steps.length > 1"
-        style="left: 12px;"
-        class="fixed top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-2 pointer-events-auto"
-    >
-        <button
-            type="button"
-            @click="currentIndex === 0 && prevGroupUrl ? goToPrevUnit() : goToStep(currentIndex - 1)"
-            :disabled="currentIndex === 0 && !prevGroupUrl"
-            title="Previous step / lesson (Swipe down)"
-            style="background: #ffffff; color: #334155; border: 1.5px solid #cbd5e1;"
-            class="w-10 h-10 rounded-full shadow-md flex items-center justify-center hover:bg-slate-100 active:scale-90 transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
-        >
-            <svg class="w-5 h-5" fill="none" stroke="#334155" stroke-width="2.6" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-            </svg>
-        </button>
-
-        <span
-            style="background: #0f172a; color: #ffffff;"
-            class="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-tight shadow-sm"
-            x-text="`${Math.min(currentIndex + 1, totalSteps)}/${totalSteps}`"
-        ></span>
-
-        <button
-            type="button"
-            @click="goToStep(currentIndex + 1)"
-            :disabled="currentIndex >= steps.length - 1"
-            title="Next step (Swipe up)"
-            style="background: #4f46e5; color: #ffffff; border: 1.5px solid #4338ca; box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);"
-            class="w-10 h-10 rounded-full flex items-center justify-center active:scale-90 transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
-        >
-            <svg class="w-5 h-5" fill="none" stroke="#ffffff" stroke-width="2.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-        </button>
-    </div>
-
-    {{-- Animated Instagram-Reels Style Bottom Swipe-Up Cue --}}
-    <footer
-        x-show="showBottomCue"
-        class="shrink-0 z-20 w-full flex items-center justify-center pb-3 pt-1.5 bg-slate-50/95 backdrop-blur-sm border-t border-slate-200/60"
-    >
-        <button
-            type="button"
-            @click="goToStep(currentIndex + 1)"
-            class="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-[13px] font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/90 shadow-sm active:scale-95 transition-all cursor-pointer"
-        >
-            <svg class="w-4 h-4 amter-swipe-bounce text-indigo-600" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-            </svg>
-            <span x-text="currentStep?.nextHint ? `${currentStep.nextHint} · Tap or Scroll` : 'Swipe up or tap for next'"></span>
-        </button>
-    </footer>
 </div>
 
 <script>
