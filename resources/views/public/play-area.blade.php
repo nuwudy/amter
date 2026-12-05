@@ -43,71 +43,61 @@
             </div>
         </a>
 
-        {{-- Compact App-Like Widget Grid (All 6 visible without scrolling) --}}
+        {{-- Login & Register Free (same crisp style as Library) --}}
+        <div style="width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; box-sizing: border-box;">
+            <a href="{{ route('login') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.65rem 0.9rem; border-radius: 0.95rem; background: #131c2e; border: 1px solid rgba(56,189,248,0.35); color: #ffffff; font-size: 0.85rem; font-weight: 800; text-decoration: none; white-space: nowrap;">
+                <span>🔑</span>
+                <span>Login</span>
+            </a>
+            <a href="{{ route('register') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.65rem 0.9rem; border-radius: 0.95rem; background: linear-gradient(135deg, #f97316 0%, #ec4899 100%); color: #ffffff; font-size: 0.85rem; font-weight: 800; text-decoration: none; box-shadow: 0 6px 16px -6px rgba(236, 72, 153, 0.45); white-space: nowrap;">
+                <span>🚀</span>
+                <span>Register Free</span>
+            </a>
+        </div>
+
+        {{-- Compact App-Like Widget Grid (2x2) --}}
         <div style="width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; box-sizing: border-box;">
             {{-- 1. Classes --}}
-            <a href="{{ route('public.library') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; background: #131c2e; border: 1px solid rgba(56,189,248,0.28); border-radius: 1.05rem; padding: 0.7rem 0.75rem; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 0.55rem;">
-                <div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 0.75rem; background: rgba(56,189,248,0.16); color: #38bdf8; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
+            <a href="{{ route('public.library') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; background: #131c2e; border: 1px solid rgba(56,189,248,0.28); border-radius: 1.05rem; padding: 0.85rem 0.8rem; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 0.6rem;">
+                <div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 0.8rem; background: rgba(56,189,248,0.16); color: #38bdf8; display: flex; align-items: center; justify-content: center; font-size: 1.15rem;">
                     📚
                 </div>
                 <div style="min-width: 0; flex: 1;">
-                    <div style="font-size: 0.86rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Classes</div>
-                    <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ ($sessions ?? collect())->count() }} sessions</div>
+                    <div style="font-size: 0.9rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Classes</div>
+                    <div style="font-size: 0.7rem; color: #94a3b8; margin-top: 0.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ ($sessions ?? collect())->count() }} sessions</div>
                 </div>
             </a>
 
             {{-- 2. Reviews --}}
-            <a href="{{ url('/?review=1#reviews') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; background: #131c2e; border: 1px solid rgba(16,185,129,0.28); border-radius: 1.05rem; padding: 0.7rem 0.75rem; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 0.55rem;">
-                <div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 0.75rem; background: rgba(16,185,129,0.16); color: #34d399; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
+            <a href="{{ url('/?review=1#reviews') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; background: #131c2e; border: 1px solid rgba(16,185,129,0.28); border-radius: 1.05rem; padding: 0.85rem 0.8rem; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 0.6rem;">
+                <div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 0.8rem; background: rgba(16,185,129,0.16); color: #34d399; display: flex; align-items: center; justify-content: center; font-size: 1.15rem;">
                     💬
                 </div>
                 <div style="min-width: 0; flex: 1;">
-                    <div style="font-size: 0.86rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Reviews</div>
-                    <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Student stories</div>
+                    <div style="font-size: 0.9rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Reviews</div>
+                    <div style="font-size: 0.7rem; color: #94a3b8; margin-top: 0.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Student stories</div>
                 </div>
             </a>
 
             {{-- 3. Plans --}}
-            <a href="{{ route('pricing') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; background: #131c2e; border: 1px solid rgba(251,191,36,0.28); border-radius: 1.05rem; padding: 0.7rem 0.75rem; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 0.55rem;">
-                <div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 0.75rem; background: rgba(251,191,36,0.16); color: #fbbf24; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
+            <a href="{{ route('pricing') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; background: #131c2e; border: 1px solid rgba(251,191,36,0.28); border-radius: 1.05rem; padding: 0.85rem 0.8rem; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 0.6rem;">
+                <div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 0.8rem; background: rgba(251,191,36,0.16); color: #fbbf24; display: flex; align-items: center; justify-content: center; font-size: 1.15rem;">
                     👑
                 </div>
                 <div style="min-width: 0; flex: 1;">
-                    <div style="font-size: 0.86rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Plans</div>
-                    <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Full access</div>
+                    <div style="font-size: 0.9rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Plans</div>
+                    <div style="font-size: 0.7rem; color: #94a3b8; margin-top: 0.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Full access</div>
                 </div>
             </a>
 
             {{-- 4. Points --}}
-            <a href="{{ route('login') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; background: #131c2e; border: 1px solid rgba(168,85,247,0.28); border-radius: 1.05rem; padding: 0.7rem 0.75rem; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 0.55rem;">
-                <div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 0.75rem; background: rgba(168,85,247,0.16); color: #c084fc; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
+            <a href="{{ route('login') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; background: #131c2e; border: 1px solid rgba(168,85,247,0.28); border-radius: 1.05rem; padding: 0.85rem 0.8rem; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 0.6rem;">
+                <div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 0.8rem; background: rgba(168,85,247,0.16); color: #c084fc; display: flex; align-items: center; justify-content: center; font-size: 1.15rem;">
                     ⭐
                 </div>
                 <div style="min-width: 0; flex: 1;">
-                    <div style="font-size: 0.86rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Points &amp; XP</div>
-                    <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Track streaks</div>
-                </div>
-            </a>
-
-            {{-- 5. Login --}}
-            <a href="{{ route('login') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; background: #131c2e; border: 1px solid rgba(56,189,248,0.35); border-radius: 1.05rem; padding: 0.7rem 0.75rem; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 0.55rem;">
-                <div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 0.75rem; background: rgba(56,189,248,0.16); color: #38bdf8; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
-                    🔑
-                </div>
-                <div style="min-width: 0; flex: 1;">
-                    <div style="font-size: 0.86rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Login</div>
-                    <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Sign in</div>
-                </div>
-            </a>
-
-            {{-- 6. Register Free --}}
-            <a href="{{ route('register') }}" style="min-width: 0; overflow: hidden; box-sizing: border-box; background: linear-gradient(135deg, rgba(249,115,22,0.18), rgba(236,72,153,0.18)); border: 1px solid rgba(249,115,22,0.45); border-radius: 1.05rem; padding: 0.7rem 0.75rem; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 0.55rem;">
-                <div style="width: 34px; height: 34px; flex-shrink: 0; border-radius: 0.75rem; background: rgba(249,115,22,0.22); color: #fb923c; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
-                    🚀
-                </div>
-                <div style="min-width: 0; flex: 1;">
-                    <div style="font-size: 0.86rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Register Free</div>
-                    <div style="font-size: 0.68rem; color: #fdba74; margin-top: 0.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Save progress</div>
+                    <div style="font-size: 0.9rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Points &amp; XP</div>
+                    <div style="font-size: 0.7rem; color: #94a3b8; margin-top: 0.12rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Track streaks</div>
                 </div>
             </a>
         </div>
