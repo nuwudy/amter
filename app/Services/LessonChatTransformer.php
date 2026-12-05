@@ -107,6 +107,7 @@ class LessonChatTransformer
                     if (trim($html) !== '') {
                         $pushTurn('tutor', 'text', [
                             'html' => $html,
+                            'is_code' => true,
                             'alignment' => 'left',
                             'text_color' => 'default',
                         ], $title);
@@ -362,6 +363,7 @@ class LessonChatTransformer
                     if ($html !== '') {
                         $pushTurn('tutor', 'text', [
                             'html' => $html,
+                            'is_code' => true,
                             'alignment' => 'left',
                             'text_color' => 'default',
                         ], $title);

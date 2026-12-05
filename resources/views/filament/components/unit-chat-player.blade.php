@@ -261,14 +261,18 @@
 
             case 'text':
                 $html = trim((string) ($data['html'] ?? ''));
+                $isCodeBlock = !empty($data['is_code']);
                 if ($html !== '') {
+                    $lastIdx = count($steps) - 1;
                     if (
-                        count($steps) === 1 &&
-                        in_array($steps[0]['type'] ?? '', ['video', 'external_video'], true) &&
-                        empty($steps[0]['introHtml']) &&
-                        empty($attachedImage)
+                        $lastIdx >= 0 &&
+                        in_array($steps[$lastIdx]['type'] ?? '', ['video', 'external_video'], true) &&
+                        empty($attachedImage) &&
+                        ($isCodeBlock || empty($steps[$lastIdx]['introHtml']))
                     ) {
-                        $steps[0]['introHtml'] = $html;
+                        $steps[$lastIdx]['introHtml'] = !empty($steps[$lastIdx]['introHtml'])
+                            ? ($steps[$lastIdx]['introHtml'] . '<div class="mt-2"></div>' . $html)
+                            : $html;
                     } else {
                         $steps[] = [
                             'keyId' => "turn_{$tKey}_text",
@@ -835,6 +839,13 @@
                                         <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
                                         Video Lesson
                                     </span>
+                                </div>
+                                <div x-show="step.introHtml" class="amter-video-bottom-overlay absolute inset-x-0 bottom-0 flex flex-col gap-2">
+                                    <div
+                                        style="background: rgba(15, 23, 42, 0.88); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(10px);"
+                                        class="amter-richtext-body amter-video-richtext w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm leading-relaxed max-h-40 overflow-y-auto shadow-lg"
+                                        x-html="step.introHtml"
+                                    ></div>
                                 </div>
                             </div>
                         </div>
