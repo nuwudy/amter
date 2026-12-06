@@ -770,7 +770,8 @@
                                 <button
                                     type="button"
                                     x-show="!videoPlayingMap[step.keyId]"
-                                    @click="toggleStepVideo(idx, step.keyId)"
+                                    @click.stop="toggleStepVideo(idx, step.keyId)"
+                                    style="z-index: 20;"
                                     class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-black/55 backdrop-blur-md text-white border border-white/30 flex items-center justify-center shadow-2xl cursor-pointer hover:scale-105 transition-transform"
                                     aria-label="Play video"
                                 >
@@ -778,7 +779,7 @@
                                 </button>
 
                                 {{-- Bottom Transcript + Controls Overlay --}}
-                                <div class="amter-video-bottom-overlay absolute inset-x-0 bottom-0 flex flex-col gap-2.5">
+                                <div style="z-index: 15;" class="amter-video-bottom-overlay pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2.5">
                                     <p
                                         x-show="step.transcript"
                                         style="color: #ffffff;"
@@ -789,11 +790,11 @@
                                     <div
                                         x-show="step.introHtml"
                                         style="background: rgba(15, 23, 42, 0.88); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(10px);"
-                                        class="amter-richtext-body amter-video-richtext w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm leading-relaxed max-h-36 overflow-y-auto shadow-lg"
+                                        class="pointer-events-auto amter-richtext-body amter-video-richtext w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm leading-relaxed max-h-36 overflow-y-auto shadow-lg"
                                         x-html="step.introHtml"
                                     ></div>
 
-                                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                                    <div class="pointer-events-auto flex items-center justify-between gap-2 pt-0.5">
                                         <div class="flex items-center gap-2">
                                             <button
                                                 type="button"
