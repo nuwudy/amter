@@ -761,7 +761,7 @@
                                     </span>
                                     <p
                                         x-show="step.instructions"
-                                        class="text-xs sm:text-sm text-white/90 text-center font-medium leading-snug m-0 drop-shadow"
+                                        class="text-sm sm:text-base text-white text-center font-bold leading-snug m-0 drop-shadow"
                                         x-text="step.instructions"
                                     ></p>
                                 </div>
@@ -865,7 +865,7 @@
 
                             <p
                                 x-show="step.instructions"
-                                class="mt-2.5 text-sm text-slate-500 font-medium leading-relaxed max-w-md m-0"
+                                class="mt-3 text-base sm:text-lg text-slate-800 font-bold leading-relaxed max-w-md m-0"
                                 x-text="step.instructions"
                             ></p>
 
@@ -1156,7 +1156,7 @@
 
                             <p
                                 x-show="!getSpeakFeedback(step) && step.instructions"
-                                class="mt-2 text-sm text-slate-500 font-medium leading-relaxed max-w-md m-0"
+                                class="mt-2.5 text-base sm:text-lg text-slate-800 font-bold leading-relaxed max-w-md m-0"
                                 x-text="step.instructions"
                             ></p>
 
@@ -1536,7 +1536,7 @@
                                 Dictation
                             </span>
                             <h3 class="text-lg font-extrabold text-slate-900 m-0" x-text="step.heading"></h3>
-                            <p class="text-sm text-slate-500 m-0" x-text="step.instructions"></p>
+                            <p class="text-sm sm:text-base text-slate-700 font-bold m-0" x-text="step.instructions"></p>
 
                             <div class="flex items-center gap-2">
                                 <button
@@ -1600,7 +1600,7 @@
                             <span class="self-center inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 text-[11px] font-extrabold tracking-widest uppercase">
                                 Quick Check
                             </span>
-                            <p x-show="step.instructions" class="text-xs text-slate-500 text-center m-0" x-text="step.instructions"></p>
+                            <p x-show="step.instructions" class="text-sm sm:text-base text-slate-700 font-bold text-center m-0" x-text="step.instructions"></p>
                             <h3 class="text-lg font-extrabold text-slate-900 text-center leading-snug m-0" x-text="step.question"></h3>
 
                             <div class="flex flex-col gap-2.5 mt-1">
