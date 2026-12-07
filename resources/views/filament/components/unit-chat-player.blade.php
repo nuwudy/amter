@@ -1810,25 +1810,23 @@
     @endif
 
     @if(!$prevGroupUrl)
-        {{-- Subtle Animated Right-Thumb "Next" Cue (only on first screen of the first unit of each title) --}}
-        <button
-            type="button"
-            x-show="currentIndex === 0 && steps.length > 1"
-            x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100"
-            x-transition:leave-end="opacity-0"
-            @click="goToStep(1)"
-            :style="(currentStep?.type === 'video' || currentStep?.type === 'external_video')
-                ? 'right: 12px; z-index: 30; background: rgba(255, 255, 255, 0.22); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.38); color: #ffffff; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);'
-                : 'right: 12px; z-index: 30; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); border: 1px solid rgba(99, 102, 241, 0.25); color: #4338ca; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.14);'"
-            class="fixed top-1/2 -translate-y-1/2 flex flex-col items-center gap-1 px-2.5 py-3 rounded-full cursor-pointer active:scale-90 transition-transform"
-            aria-label="Next step"
-        >
-            <svg class="w-4 h-4 amter-swipe-bounce" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-            </svg>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider leading-none">Next</span>
-        </button>
+        {{-- Subtle Borderless Animated Right-Thumb Arrow (only on screen 1 of the first unit of each title) --}}
+        <template x-if="currentIndex === 0 && steps.length > 1">
+            <button
+                type="button"
+                @click="goToStep(1)"
+                style="right: 14px; z-index: 30; background: transparent; border: none; box-shadow: none;"
+                :style="(currentStep?.type === 'video' || currentStep?.type === 'external_video')
+                    ? 'right: 14px; z-index: 30; background: transparent; border: none; color: #ffffff; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));'
+                    : 'right: 14px; z-index: 30; background: transparent; border: none; color: #4f46e5;'"
+                class="fixed top-1/2 -translate-y-1/2 p-2 cursor-pointer active:scale-90 transition-transform"
+                aria-label="Next step"
+            >
+                <svg class="w-6 h-6 amter-swipe-bounce" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6" />
+                </svg>
+            </button>
+        </template>
     @endif
 </div>
 
